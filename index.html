@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invisible Cities · A Melway Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f4efe1;
+      --cream-card: #faf6ec;
+      --ink: #23201a;
+      --ink-soft: #5b544a;
+      --ink-faint: #8a8172;
+      --red: #d0342c;
+      --red-deep: #a82820;
+      --rule: #d8cfb8;
+      --grid-line: #e3dcc7;
+      --shadow: 0 1px 2px rgba(35, 32, 26, .08), 0 8px 24px rgba(35, 32, 26, .06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-top: 56px;
+      padding-bottom: 32px;
+      background:
+        linear-gradient(var(--cream), var(--cream));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Archivo", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--red-deep);
+      margin: 0 0 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 3px;
+      background: var(--red);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -.015em;
+      margin: 0 0 6px;
+    }
+
+    h1 .accent { color: var(--red); }
+
+    .subtitle {
+      font-family: "Archivo", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin: 0 0 26px;
+    }
+
+    .intro {
+      max-width: 62ch;
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .intro em { color: var(--ink); font-style: italic; }
+
+    /* ---------- Grid ---------- */
+    main { padding: 44px 0 72px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    /* ---------- Card ---------- */
+    .card {
+      background: var(--cream-card);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink-faint);
+      box-shadow: 0 2px 4px rgba(35,32,26,.1), 0 16px 36px rgba(35,32,26,.12);
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background-color: #efe8d5;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(rgba(208,52,44,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(208,52,44,.08) 1px, transparent 1px);
+      background-size:
+        22px 22px, 22px 22px, 110px 110px, 110px 110px;
+      background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* faux arterial roads */
+    .thumb::before,
+    .thumb::after {
+      content: "";
+      position: absolute;
+      background: var(--red);
+      opacity: .55;
+    }
+    .thumb::before {
+      left: 12%;
+      top: -10%;
+      width: 8px;
+      height: 130%;
+      transform: rotate(24deg);
+      transform-origin: top center;
+    }
+    .thumb::after {
+      left: -10%;
+      top: 58%;
+      width: 130%;
+      height: 6px;
+      transform: rotate(-9deg);
+    }
+
+    .grid-ref {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      font-family: "Archivo", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--ink);
+      background: var(--cream);
+      border: 1px solid var(--ink);
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    .plate {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 2;
+      font-family: "Archivo", sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--ink);
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    .placeholder-tag {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      font-family: "Fraunces", serif;
+      font-size: 13px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      pointer-events: none;
+    }
+
+    .body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .city-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 10px;
+    }
+
+    .city {
+      font-family: "Fraunces", serif;
+      font-weight: 500;
+      font-size: 1.5rem;
+      letter-spacing: -.01em;
+      margin: 0;
+    }
+
+    .cat {
+      font-family: "Archivo", sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--red-deep);
+      white-space: nowrap;
+    }
+
+    .caption {
+      font-size: .92rem;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 2px solid var(--ink);
+      padding: 26px 0 60px;
+      font-size: 12px;
+      letter-spacing: .04em;
+      color: var(--ink-faint);
+    }
+
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer strong { color: var(--ink-soft); font-weight: 600; }
+
+    @media (max-width: 520px) {
+      header { padding-top: 40px; }
+      .grid { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">A Cartographic Series</p>
+      <h1>Invisible <span class="accent">Cities</span></h1>
+      <p class="subtitle">Calvino &middot; Rendered in the Melway Hand</p>
+      <p class="intro">
+        Fifty-five imagined cities, each surveyed as though it appeared in a
+        1966 <em>Melway</em> street directory &mdash; the grid references, the
+        arterial reds, the patient index of a place that was never there. This
+        gallery collects the plates as they are completed.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="grid" id="grid"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span><strong>Invisible Cities</strong> &mdash; an atlas of the imagined</span>
+      <span>Plates 1&ndash;4 of 55 &middot; in the style of Melway &copy; 1966</span>
+    </div>
+  </footer>
+
+  <script>
+    const cities = [
+      {
+        name: "Esmeralda",
+        category: "Cities & Trade",
+        ref: "1 A3",
+        plate: "Plate 01",
+        caption: "A city of intersecting canals and streets where every route is a choice."
+      },
+      {
+        name: "Zaira",
+        category: "Cities & Memory",
+        ref: "2 C6",
+        plate: "Plate 02",
+        caption: "A city that holds its past in the angles of its steps and railings."
+      },
+      {
+        name: "Octavia",
+        category: "Thin Cities",
+        ref: "3 F2",
+        plate: "Plate 03",
+        caption: "A spider-web city suspended over the void between two mountains."
+      },
+      {
+        name: "Ersilia",
+        category: "Trading Cities",
+        ref: "4 B9",
+        plate: "Plate 04",
+        caption: "A city defined by the threads of relationships, later abandoned to their pattern."
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+
+    grid.innerHTML = cities.map(c => `
+      <article class="card">
+        <div class="thumb" role="img" aria-label="Map placeholder for ${c.name}">
+          <span class="grid-ref">${c.ref}</span>
+          <span class="placeholder-tag">Map in survey</span>
+          <span class="plate">${c.plate}</span>
+        </div>
+        <div class="body">
+          <div class="city-row">
+            <h2 class="city">${c.name}</h2>
+            <span class="cat">${c.category}</span>
+          </div>
+          <p class="caption">${c.caption}</p>
+        </div>
+      </article>
+    `).join("");
+  </script>
+</body>
+</html>
