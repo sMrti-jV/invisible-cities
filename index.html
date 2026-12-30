@@ -113,6 +113,23 @@ svg text{font-family:Archivo,"Arial Narrow",Arial,sans-serif;user-select:none;-w
 @keyframes drift{from{transform:translate(-70px,20px)}to{transform:translate(90px,-30px)}}
 .spot{fill:none;stroke:#d3222a;stroke-width:5;animation:blink .5s 5 alternate}
 @keyframes blink{from{opacity:.15}}
+/* second standard: lettering is set at measured sizes */
+.za,.zb,.zc,.zd,.ze,.zf,.zh{text-anchor:middle;fill:#17130f}
+.za{font-size:5.3px;font-weight:600;font-stretch:76%}.zb{font-size:6.2px;font-weight:700;font-stretch:80%}.zc{font-size:7.6px;font-weight:800;font-stretch:86%}.zd{font-size:4.3px;font-weight:500;font-stretch:76%}
+.ze{font-size:4.7px;font-weight:600;font-stretch:78%;font-style:italic}.zf{font-size:8.2px;font-weight:800;font-stretch:84%;font-style:italic}.zh{font-size:5px;font-weight:600;font-stretch:78%;font-style:italic;fill:#e0262d}
+.zs{font-weight:700;font-stretch:62%;fill:#2bb8e8;fill-opacity:.82;text-anchor:middle}
+.spot.ring{stroke-width:1.6}
+dialog.bare[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.bare aside{position:absolute;top:10px;right:10px;width:min(320px,calc(100% - 20px));max-height:calc(100dvh - 20px);border:2px solid var(--ink);background:var(--cream);padding:0 14px 12px;box-shadow:0 10px 24px -12px #000a}
+.bare .top{margin:0 -14px;padding:10px 14px 6px}
+.bare aside h2{font-size:26px;margin-top:0}.bare .cat{margin:2px 0 8px}
+.bare .find{width:100%;height:44px;margin-bottom:6px}
+.bare summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
+.bare details p{font-size:14px;color:var(--soft)}
+.bare .joins{flex-wrap:wrap;margin-top:12px}.bare .joins>*{flex:1 1 40%}
+.card span b{color:var(--red);font-weight:700}
+.nm{display:none}
+@media(max-width:820px){.bare .nm{display:inline}.bare aside h2,.bare .cat{display:none}.bare aside{top:6px;right:6px;width:calc(100% - 12px);padding-bottom:6px}.bare .find{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){.spot,.reading .cloud,.reading .kite{animation:none}.dusk{transition:none}}
 @media(max-width:820px){
  header .w{grid-template-columns:minmax(0,1fr);padding-block:26px 20px}
@@ -132,7 +149,7 @@ svg text{font-family:Archivo,"Arial Narrow",Arial,sans-serif;user-select:none;-w
   <div class="w sheets" id="sheets"></div>
   <section class="band"><div class="w">
     <h2 id="key-to-maps">Key to maps</h2>
-    <p class="lead">Calvino wrote eleven kinds of city, five of each. Red squares are surveyed. Neighbouring numbers adjoin on the ground, so the coast and roads run on from sheet to sheet.</p>
+    <p class="lead">Calvino wrote eleven kinds of city, five of each. Red squares are surveyed. Zaira (4) is the first sheet redrawn to the new standard, joining its neighbours on four sides. The other seven still join left and right, in a strip, until they are redrawn.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Key to all 55 maps"><div class="key" id="key"></div></div>
   </div></section>
   <section class="band"><div class="w">
@@ -304,71 +321,317 @@ function esmeralda(){
   S.shut=()=>clearInterval(tm);
   return S}
 
-/* ───────── 4 Zaira: a walled harbour town, dimensioned ───────── */
-function zaira(){
-  const S=new Sheet({no:4,id:'zaira',name:'Zaira',kind:'Cities and memory 3',
-    ad:['ZINC & SON, GUTTERERS','Lampposts, railings and scales supplied to the original measurements'],legend:[roads[0],['Stairs',`stroke="${MINOR}" stroke-width="9" stroke-dasharray="2.4 3.6"`],['Measurements',`stroke="${RED}" stroke-width="2.6"`]],
-    note:'You could count the steps in its stairways and the curves of its arcades and still have told nothing. Zaira is made of the relation between the measurements of its space and the events of its past.'});
-  const r=rng(77),X=480,Y=455,wob=a=>1+.05*sin(a*3+1)+.035*sin(a*5+2),pt=(a,R)=>[X+cos(a)*R*wob(a)*1.03,Y+sin(a)*R*wob(a)*.98];
-  const coast=curve([[-60,1010],[60,985],[150,930],[235,885],[300,872],[640,872],[700,890],[735,960],[765,1040],[815,1092],[856,1070],[868,1000],[905,945],[1060,905]],8);
-  const sea=P(coast)+'L1060 1260L-60 1260z';
-  S.add('ground',`<path d="${sea}" fill="#7cc7e2"/><g fill="none" stroke-linejoin="round"><path d="${P(coast)}" stroke="#9ad6ea" stroke-width="150"/><path d="${P(coast)}" stroke="#b5e2ef" stroke-width="92"/><path d="${P(coast)}" stroke="#d3eef4" stroke-width="42"/></g><path d="${P(coast)}L1060 -60L-60 -60z" fill="${PAPER}"/>`);
-  S.line('ground',coast,WEDGE,2.4);
-  /* fields outside the walls */
-  const poly=(l,p,c)=>S.add(l,`<path d="${P(p)}z" fill="${c}"/>`);
-  poly('area',curve([[-20,-20],[210,-20],[180,70],[90,130],[70,240],[-20,300],[-20,-20]],6),GREEN);
-  poly('area',curve([[880,-20],[1020,-20],[1020,330],[930,300],[905,190],[840,90],[880,-20]],6),GREEN);
-  poly('area',[[-10,690],[40,690],[68,800],[-10,826]],YEL);poly('area',[[902,560],[985,545],[985,690],[915,705]],YEL);
-  /* bastions */
-  const wall=[];for(let k=0;k<12;k++){const a=k/12*PI*2+.13;for(const[d,R]of[[-.125,384],[-.09,418],[0,456],[.09,418],[.125,384]])wall.push(pt(a+d,R))}
-  const wp=wall.map(p=>[p[0],Math.min(p[1],862)]);wp.push(wp[0]);
-  S.add('area',`<path d="${P(wp)}z" fill="${GREEN}" stroke="${GREEN}" stroke-width="16" stroke-linejoin="round"/><path d="${P(wp)}z" fill="${PAPER}"/>`);
-  S.line('over',wp,'#111',6.5);S.line('over',wp,'#fffdf4',2.4,'stroke-dasharray="5 5" stroke-linecap="butt"');
-  const ring=(R,a=0,b=PI*2)=>{const p=[];for(let t=a;t<b+.001;t+=.05)p.push(pt(t,R));if(b-a>6.2)p.push(p[0]);return p.map(q=>[q[0],Math.min(q[1],850)])};
-  poly('area',ring(52),GREEN);
-  /* a few filled blocks */
-  const taken=[],seg=(a,b,R1,R2,c)=>{taken.push([a,b,R1,R2]);const p=[];for(let t=a;t<=b+.001;t+=.04)p.push(pt(t,R1));for(let t=b;t>=a-.001;t-=.04)p.push(pt(t,R2));poly('area',p,c)};
-  seg(.32,.74,197,257,YEL);seg(2.0,2.36,124,186,YEL);seg(3.5,3.9,268,326,YEL);seg(5.0,5.4,197,257,GREEN);seg(4.25,4.6,124,186,YEL);seg(2.75,3.05,268,326,GREEN);seg(5.75,6.05,268,326,YEL);
-  const gate=[[-1.62,'Gate Of The Procession','tram'],[.12,'Eastern Gate Rd','major'],[2.98,'Western Gate Rd','major'],[1.5,'Dock Rd','tram']];
-  for(const[a,n,k]of gate){const e=a<0?[pt(a,430),[X-30,-30]]:a<1?[pt(a,425),[1040,520]]:a<2?[[X+18,840],[X+20,874]]:[pt(a,430),[40,560],[-40,540]];S.road(k,curve([pt(a,52),pt(a,190),pt(a,330),...e],6),n)}
-  S.road('major',ring(330,0,PI*2),null);S.label(ring(330,3.35,4.45),'Under The Bastions Rd',{size:13,cls:'maj',gap:4});
-  S.road('alt',ring(192),null);S.label(ring(192,5.1,6.2),'Usurpers Circuit',{size:12,cls:'maj',gap:4});
-  S.road('minor',ring(52),null);S.road('minor',ring(120),null);S.label(ring(120,3.3,4.6),'Lamppost Cr',{size:10});S.road('minor',ring(262),null);S.label(ring(262,2.1,2.9),'Arcade Curve',{size:10});S.label(ring(262,-1.45,-.4),'Festoon Cr',{size:10});S.label(ring(262,.2,1.2),'Zinc Scale Cr',{size:10});
-  /* stairways */
-  const sn=['Usurpers Stair','Swaying Feet','Forty Steps','Leap Steps','Dawn Steps','Nuptial Stair','Railing Steps','Gutter Stair','Cats Progress','Same Window','Swaddling La','Retelling St','Scratch Steps','Flagpole St','Banister St','Notch Steps','Scroll Stair','Queens Steps','Rip La','Old Mens La','Uncounted St','Sponge La','Ebb Of Memory','Handline St','Lightning Rod','Corner La','Shell St','Arcade La','Scale St','Drip La','Zinc La','Moat La','Sentry St','Cannon La','Hem St'];
-  const free=(a,m)=>gate.every(g=>Math.abs(((a-g[0]+PI*3)%(PI*2))-PI)>m);
-  const bands=[[52,120,8,.2],[120,192,16,.14],[192,262,26,.1],[262,330,36,.07],[330,386,34,.07]];
-  const st=[];bands.forEach(([a,b,n,m],bi)=>{for(let k=0;k<n;k++){const t=(k+.5*(bi%2))/n*PI*2+(r()-.5)*.07;if(!free(t,m)||r()<.07)continue;const tt=(t+PI*2)%(PI*2);if(taken.some(q=>tt>q[0]-.02&&tt<q[1]+.02&&q[2]>=a-1&&q[3]<=b+8))continue;const s=(r()-.5)*.09,p=[];for(let u=0;u<=1;u+=.25)p.push(pt(t+s*u,mix(a,b,u)));if(p.at(-1)[1]>850)continue;st.push([p,bi])}});
-  let ticks='';for(const[p,bi]of st){S.road('minor',p);if((bi+st.indexOf(st.find(q=>q[0]===p)))%2===0)continue;const L=len(p);for(let d=5;d<L-4;d+=5){const a=at(p,d),b=at(p,d+1),x=b[1]-a[1],y=a[0]-b[0];ticks+=`M${f(a[0]-x*4.4)} ${f(a[1]-y*4.4)}L${f(a[0]+x*4.4)} ${f(a[1]+y*4.4)}`}}
-  S.line('minor',ticks,MINOR,1.6);
-  for(const[a,R]of[[.86,150],[1.0,150],[1.1,150],[1.2,150],[1.32,150],[1.32,215],[1.17,220],[1.02,226]]){const q=pt(a,R);S.block(q[0],q[1],24,20)}
-  for(const[p]of st.sort((a,b)=>len(b[0])-len(a[0]))){const k=sn.findIndex(n=>n.length*4.7+4<len(p));if(k>=0&&S.label(p,sn[k],{size:9}))sn.splice(k,1)}
-  /* outskirts and harbour */
-  for(const[p,n]of[[[[180,70],[250,50]],''],[[[92,222],[165,262]],''],[[[58,335],[100,345],[128,330]],'Field La'],[[[40,480],[78,470],[95,440]],''],[[[70,740],[150,770],[185,800]],'Hawser St'],[[[95,790],[80,870],[95,940]],'Tar La'],[[[115,825],[190,850],[250,868]],'Bait St'],[[[850,180],[800,200]],''],[[[905,262],[985,350],[1040,360]],'Range Rd'],[[[958,420],[1040,410]],'Far St'],[[[945,700],[1040,720]],'Fuse St'],[[[930,770],[840,740],[790,800],[760,850]],'Flinch St'],[[[895,860],[820,830],[760,850],[735,905]],'Duck St'],[[[930,770],[1000,790],[1040,850]],''],[[[840,740],[850,840]],'']])S.road('minor',curve(p,5),n);
-  S.road('minor',curve([[X-30,40],[620,28],[760,80],[850,180]]),'Bastion View Rd');S.road('minor',curve([[X-30,40],[330,46],[210,100],[120,180],[60,330],[28,556]]),'Glacis Rd');
-  S.road('alt',curve([[958,508],[958,620],[930,760],[880,880],[820,960],[812,1050]]),'Cape Rd');S.road('minor',curve([[850,180],[930,300],[958,508]]),'Outer Walk');S.road('minor',curve([[28,556],[70,740],[130,850],[150,925]]),'Net Menders Rd');
-  S.road('major',[[238,884],[300,866],[640,866],[702,884]],'The Quay',{gap:-14});
-  S.add('over',`<g stroke="#111" stroke-width="1.6" fill="#e9dcb6"><path d="M488 872h22v118h-22z"/><path d="M596 872h14v66h-14z"/><path d="M386 872h14v84h-14z"/><path d="M262 872l-34 90 90 74 10-10-80-68 32-86z"/></g>`);
-  let nt='';for(let i=0;i<9;i++)nt+=`M${522+i*8} 900l26 58M${522+i*8+26} 900l-26 58`;S.line('over',nt,'#12507f',.9);
-  S.place(560,972,'Nets drying',{});S.place(438,1008,'Fishermen’s Dock');S.place(286,1052,'Old Mole');
-  S.place(X,Y+3,'Queen’s|Square');const c=(a,R)=>pt(a,R).map(f);
-  [[.53,227,'Palace of|the Queen'],[2.18,155,'Prison'],[3.7,297,'Zinc|Works'],[5.2,227,'Festoon|Gardens'],[4.42,155,'Record|Office'],[5.9,297,'Barracks']].forEach(([a,R,t])=>S.place(...c(a,R),t));
-  S.place(27,752,'Rope|Walk');S.place(948,625,'Powder|Magazine');S.place(812,1010,'The|Cape');S.place(90,60,'Procession Fields');S.place(958,120,'Lookout|Hill');
-  S.suburb(660,170,'High Bastions',32);S.suburb(322,385,'Zaira',58);S.suburb(845,700,'Gunshot',28);S.suburb(150,1120,'The Harbour',32);
-  /* the gunboat and its range */
-  const gb=[930,1128],gut=pt(1.02,226);let arcs='';for(let R=90;R<=650;R+=70){const a0=-2.62,a1=-1.72;arcs+=`M${f(gb[0]+cos(a0)*R)} ${f(gb[1]+sin(a0)*R)}A${R} ${R} 0 0 1 ${f(gb[0]+cos(a1)*R)} ${f(gb[1]+sin(a1)*R)}`}
-  S.add('over',`<path d="${arcs}" fill="none" stroke="${RED}" stroke-width="1.5" stroke-dasharray="3 5" opacity=".8"/><g transform="translate(${gb})"><path d="M-34 0H36L24 13H-24z" fill="#111"/><path d="M-12 0V-12H12V0M0 -12V-28M-12 -7H-32" stroke="#111" stroke-width="4" fill="none"/></g>`);
-  S.place(930,1164,'The Gunboat');
-  /* measurements */
-  const lamp=pt(.86,150),rail=pt(1.2,150),win=pt(1.32,215);
-  S.rel=[['Lamppost to the usurper’s feet','3 ft 7 in','The height of the lamppost, less a hanged man’s sway.',lamp,[lamp[0]+34,lamp[1]-30]],['Lamppost to the railing opposite','22 ft','The line that carried the festoons for the queen’s wedding procession.',lamp,rail],['Height of the railing','4 ft 2 in','The leap of the adulterer who climbed over it at dawn.',rail,[rail[0]-34,rail[1]+20]],['Tilt of the guttering','1 in 12','A cat’s progress along it, into the same window.',win,gut],['Gunboat to the guttering','1½ miles','The firing range from beyond the cape, and the shell that destroyed the gutter.',gb,gut],['Rips in the fishing net','Not totalled','Three old men mend them on the dock and tell the gunboat story for the hundredth time.',[499,985],[560,930]]];
-  let m='';S.rel.forEach(([,,,a,b],i)=>{const l=hyp(b[0]-a[0],b[1]-a[1]),x=(b[1]-a[1])/l*6,y=(a[0]-b[0])/l*6,o=i===4?.42:.5;m+=`<g data-m="${i}"><path class="ln" d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}" stroke="#fff" stroke-width="5"/><path class="ln" d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}M${f(a[0]-x)} ${f(a[1]-y)}l${f(2*x)} ${f(2*y)}M${f(b[0]-x)} ${f(b[1]-y)}l${f(2*x)} ${f(2*y)}" stroke="${RED}" stroke-width="2.4"/><g transform="translate(${f(mix(a[0],b[0],o))} ${f(mix(a[1],b[1],o))})"><circle r="10" fill="${RED}" stroke="#fff" stroke-width="1.8"/><text class="pin" y="4.4">${i+1}</text></g></g>`});
-  S.add('route',m);north(S,60,1160);
-  S.panel=()=>`<h3>What the city is made of</h3><p class="hint">Choose a measurement to find it on the sheet.</p>`+S.rel.map((q,i)=>`<button class="rel" data-i="${i}"><i>${i+1}</i><span><b>${q[0]}: ${q[1]}</b><small>${q[2]}</small></span></button>`).join('');
-  const pick=i=>{document.querySelectorAll('#panel .rel').forEach((b,k)=>b.classList.toggle('on',k===i));document.querySelectorAll('#svg4 [data-m]').forEach((g,k)=>g.style.opacity=i==null||k===i?1:.25)};
-  S.wire=()=>document.querySelectorAll('#panel .rel').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,[,,,p,q]=S.rel[i];pick(i);view.fly((p[0]+q[0])/2,(p[1]+q[1])/2,Math.max(330,hyp(p[0]-q[0],p[1]-q[1])*1.35))});
-  S.shut=()=>pick(null);
-  return S}
+/* ───────── second standard: ink plates, measured lettering, four-way joins ───────── */
+const zaira=(()=>{
+const{sin,cos,PI,hypot:hyp,atan2,abs,min,max,floor,ceil,sqrt}=Math,F=n=>+n.toFixed(1),D=p=>'M'+p.map(q=>F(q[0])+' '+F(q[1])).join('L');
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const cr=(p,closed,n=8)=>{const o=[],N=p.length,g=i=>closed?p[(i+N)%N]:p[max(0,min(N-1,i))];
+  for(let i=0;i<(closed?N:N-1);i++){const a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);for(let k=0;k<n;k++){const t=k/n,u=t*t,v=u*t;o.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*u+(3*b[j]-a[j]-3*c[j]+d[j])*v)))}}
+  o.push(closed?o[0].slice():p[N-1].slice());return o};
+const plen=p=>{let s=0;for(let i=1;i<p.length;i++)s+=hyp(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return s};
+const pat=(p,d)=>{for(let i=1;i<p.length;i++){const dx=p[i][0]-p[i-1][0],dy=p[i][1]-p[i-1][1],l=hyp(dx,dy);if(d<=l||i===p.length-1){const t=l?d/l:0;return[p[i-1][0]+dx*t,p[i-1][1]+dy*t,atan2(dy,dx)]}d-=l}};
+const cut=(p,a,b)=>{const o=[];let s=0;for(let i=1;i<p.length;i++){const l=hyp(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]),e=s+l;if(l&&e>=a&&s<=b){const q=t=>[p[i-1][0]+(p[i][0]-p[i-1][0])*t,p[i-1][1]+(p[i][1]-p[i-1][1])*t];if(!o.length)o.push(q(max(0,(a-s)/l)));o.push(q(min(1,(b-s)/l)))}s=e}return o};
+const walk=(p,st,fn)=>{let c=0;for(let i=1;i<p.length;i++){const dx=p[i][0]-p[i-1][0],dy=p[i][1]-p[i-1][1],l=hyp(dx,dy);if(!l)continue;const a=atan2(dy,dx);while(c<=l){fn(p[i-1][0]+dx*c/l,p[i-1][1]+dy*c/l,a);c+=st}c-=l}};
+const inP=(x,y,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const xi=p[i][0],yi=p[i][1],xj=p[j][0],yj=p[j][1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+/* distance to a polyline, and which side of it: +1 is the right hand when travelling along it */
+const near=(p,x,y)=>{let m=1e18,sd=0;for(let i=1;i<p.length;i++){const a=p[i-1][0],b=p[i-1][1],ux=p[i][0]-a,uy=p[i][1]-b,l=ux*ux+uy*uy||1,t=max(0,min(1,((x-a)*ux+(y-b)*uy)/l)),ex=x-a-t*ux,ey=y-b-t*uy,q=ex*ex+ey*ey;if(q<m){m=q;sd=ux*(y-b)-uy*(x-a)}}return[sqrt(m),sd>0?1:-1]};
+const off=(p,d)=>p.map((q,i)=>{const a=p[max(0,i-1)],b=p[min(p.length-1,i+1)],l=hyp(b[0]-a[0],b[1]-a[1])||1;return[q[0]-(b[1]-a[1])/l*d,q[1]+(b[0]-a[0])/l*d]});
+const simp=(p,e=.25)=>{if(p.length<3)return p;const keep=new Uint8Array(p.length);keep[0]=keep[p.length-1]=1;const st=[[0,p.length-1]];
+  while(st.length){const[a,b]=st.pop(),x1=p[a][0],y1=p[a][1],dx=p[b][0]-x1,dy=p[b][1]-y1,l=hyp(dx,dy)||1;let m=0,k=-1;for(let i=a+1;i<b;i++){const d=abs(dx*(p[i][1]-y1)-dy*(p[i][0]-x1))/l;if(d>m){m=d;k=i}}if(m>e){keep[k]=1;st.push([a,k],[k,b])}}
+  return p.filter((_,i)=>keep[i])};
+const wob=(p,k=.3)=>{const o=[],L=plen(p),n=max(1,Math.round(L/8)),ph=p[0][0]*.7+p[0][1]*.3;for(let i=0;i<=n;i++){const[x,y,a]=pat(p,L*i/n),e=i&&i<n?k*(sin(i*1.9+ph)+.6*sin(i*.83+ph*2.1)):0;o.push([x-sin(a)*e,y+cos(a)*e])}return o};
+const COLS='ABCDEFGHJK',gref=(x,y)=>COLS[max(0,min(9,floor(x/100)))]+(max(0,min(11,floor(y/100)))+1);
+const title=s=>s.toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase());
+
+/* letter widths of the map face, measured at size 1, so a name can be fitted before it is drawn */
+const GLY={' ':.153,'.':.237,'’':.223,'&':.582,'-':.274,',':.237,'(':.344,')':.344};
+'A554B553C578D581E526F469G620H582I243J464K566L454M718N584O623P535Q623R570S521T504U574V533W776X550Y551Z517a461b472c443d472e458f262g456h465i215j212k444l214m697n466o474p472q472r290s420t261u466v410w621x439y409z409'.match(/\D\d+/g).forEach(s=>GLY[s[0]]=+s.slice(1)/1e3);
+const ST={a:[5.3,1],b:[6.2,1.064],c:[7.6,1.167],d:[4.3,.988],e:[4.7,1.021],f:[8.2,1.144],h:[5,1.021]};
+const tw=(s,c,ls=0)=>{let w=0;for(const ch of s)w+=GLY[ch]??.47;return w*ST[c][0]*ST[c][1]+ls*s.length};
+const INK={Y:'#ffe53b',C:'#2bb8e8',CG:'#6fd0f2',G:'#6fbb38',CT:'#a9e2f1',O:'#d0702c',R:'#e0262d',K:'#17130f',P:'#fffdf4',BUFF:'#f1e9c0',SAND:'#f8e2a6'};
+const GW=500,GH=600;
+
+class Atlas{
+  constructor(c){Object.assign(this,c);this.Y=this.C=this.G=this.N=this.O=this.R=this.K=this.T=this.defs='';this.index=[];this.occ=new Uint8Array(GW*GH);this.n=0;this.lab=0;this.miss=0;this.rj=rnd(c.no*77)}
+  cells(x,y,r,fn){const x0=max(0,floor((x-r)/2)),x1=min(GW-1,floor((x+r)/2)),y0=max(0,floor((y-r)/2)),y1=min(GH-1,floor((y+r)/2)),q=r*r+1;for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++)if((i*2+1-x)**2+(j*2+1-y)**2<=q&&fn(j*GW+i))return true}
+  disc(x,y,r,v){this.cells(x,y,r,k=>{if(this.occ[k]<v)this.occ[k]=v})}
+  mark(p,r,v){walk(p,max(1,r*.8),(x,y)=>this.disc(x,y,r,v))}
+  peek(x,y,r){let s=0;return this.cells(x,y,r,k=>{const v=this.occ[k];s+=v;return v>1})?-1:s}
+  clear(x,y,r){return!this.cells(x,y,r,k=>this.occ[k]>2)}
+  idx(name,x,y){this.index.push({name,x,y,ref:gref(x,y),map:this})}
+  /* straight lettering laid beside a street, wherever along it crosses least */
+  beside(p,text,c,o={}){
+    const sz=ST[c][0],w=tw(text,c,o.ls),h=sz*.72,L=plen(p),gap=o.gap??1,r=h/2+.5;let best,bc=1e9;
+    if(w+3>L)return;
+    for(const t of o.at||[.5,.37,.63,.25,.75,.14,.86])for(const sd of o.sides||[1,-1]){
+      const m=L*t;if(m-w/2<1.5||m+w/2>L-1.5)continue;
+      const A=pat(p,m-w/2),B=pat(p,m+w/2),M=pat(p,m);let a=atan2(B[1]-A[1],B[0]-A[0]);if(a>PI/2+.01||a<=-PI/2+.01)a+=a>0?-PI:PI;
+      const nx=sin(a),ny=-cos(a),cx=(A[0]+B[0])/2,cy=(A[1]+B[1])/2,bow=(M[0]-cx)*nx+(M[1]-cy)*ny,k=sd*(gap+h/2+max(0,sd*bow)),X=cx+nx*k,Y=cy+ny*k;
+      let cost=abs(t-.5)*4+(sd<0?.6:0),bad=X<3||X>997||Y<3||Y>1197;
+      for(let s=-w/2+r*.5;s<=w/2-r*.5+.01&&!bad;s+=r){const v=this.peek(X+cos(a)*s,Y+sin(a)*s,r);if(v<0)bad=1;else cost+=v}
+      if(!bad&&cost<bc){bc=cost;best=[X,Y,a,nx,ny]}}
+    if(!best){this.miss++;(this.log??=[]).push(text);return}
+    const[X,Y,a,nx,ny]=best;for(let s=-w/2;s<=w/2+.01;s+=r)this.disc(X+cos(a)*s,Y+sin(a)*s,r+.6,3);
+    this[o.pl||'K']+=`<text class="z${c}" transform="translate(${F(X-nx*h/2)} ${F(Y-ny*h/2)})rotate(${F(a*180/PI+(this.rj()-.5)*1.2)})"${o.ls?` letter-spacing="${o.ls}"`:''}>${text}</text>`;this.lab++;return[X,Y]}
+  /* lettering that follows a curve */
+  along(p,text,c,o={}){
+    const sz=ST[c][0],w=tw(text,c,o.ls),h=sz*.72,L=plen(p),gap=o.gap??1.6,r=h/2+.5;
+    for(const t of o.at||[.5,.35,.65,.2,.8])for(const sd of o.sides||[1,-1]){const m=L*t;if(m-w/2<2||m+w/2>L-2)continue;
+      let q=cut(p,m-w/2-1.5,m+w/2+1.5);const a=atan2(q[q.length-1][1]-q[0][1],q[q.length-1][0]-q[0][0]);if(a>PI/2+.01||a<=-PI/2+.01)q=q.reverse();
+      const mid=off(q,sd>0?-(gap+h/2):gap+h/2);let bad=0;walk(mid,r,(x,y)=>{if(!o.force&&this.peek(x,y,r)<0)bad=1});if(bad)continue;
+      this.mark(mid,r+.6,3);const id=`t${this.no}_${this.n++}`,M=pat(mid,plen(mid)/2);
+      this.defs+=`<path id="${id}" d="${D(off(q,sd>0?-gap:gap+h))}"/>`;
+      this[o.pl||'K']+=`<text class="z${c}"${o.ls?` letter-spacing="${o.ls}"`:''}><textPath href="#${id}" startOffset="50%">${text}</textPath></text>`;this.lab++;return[M[0],M[1]]}
+    this.miss++;(this.log??=[]).push(text)}
+  /* lettering set square, one or more lines, at a fixed place */
+  flat(x,y,lines,c,o={}){const sz=ST[c][0],lh=sz*1.08,a=o.a||0,h=sz*.72,n=lines.length,r=h/2+.5;
+    lines.forEach((s,i)=>{const dy=(i-(n-1)/2)*lh,cx=x-sin(a)*dy,cy=y+cos(a)*dy,w=tw(s,c,o.ls);for(let u=-w/2;u<=w/2+.01;u+=r)this.disc(cx+cos(a)*u,cy+sin(a)*u,r+.6,3);
+      this[o.pl||'K']+=`<text class="z${c}" transform="translate(${F(cx-sin(a)*h/2)} ${F(cy+cos(a)*h/2)})rotate(${F(a*180/PI)})"${o.ls?` letter-spacing="${o.ls}"`:''}>${s}</text>`});this.lab++}
+  svg(){
+    let g='',b='';for(let i=1;i<10;i++)g+=`M${i*100} 0V1200`;for(let i=1;i<12;i++)g+=`M0 ${i*100}H1000`;
+    for(let i=0;i<10;i++)for(const y of[-15,1231])b+=`<text x="${i*100+50}" y="${y}">${COLS[i]}</text>`;
+    for(let i=0;i<12;i++)for(const x of[-22,1022])b+=`<text x="${x}" y="${i*100+57}">${i+1}</text>`;
+    const pill=(x,y,n,r)=>n?`<g transform="translate(${x} ${y})${r?' rotate(-90)':''}"><rect x="-36" y="-12" width="72" height="24" rx="12" fill="#111"/><text y="5.5" font-size="15.5">Joins ${n}</text></g>`:'',J=this.joins;
+    const plate=(k,x,y)=>`<g transform="translate(${x} ${y})">${this[k]}</g>`;
+    return `<svg viewBox="-44 -132 1088 1376" id="svg${this.no}" class="z2" role="img" aria-label="Map ${this.no}, ${this.name}: ${this.caption}"><defs><clipPath id="clip${this.no}"><path d="M0 0H1000V1200H0z"/></clipPath>${this.defs}</defs>
+    <path d="M-44 -132H1044V1244H-44z" fill="${INK.P}"/><path d="M-44 -48H1044V1244H-44z" fill="#1c6cb4"/><path d="M0 0H1000V1200H0z" fill="${INK.P}"/>
+    <g clip-path="url(#clip${this.no})">${plate('Y',.9,-.6)}${plate('C',-.8,.7)}${plate('G',.05,.05)}<g transform="translate(-.8 .7)">${this.N}<path d="${g}" stroke="${INK.C}" stroke-width=".8" stroke-dasharray="5 4" fill="none"/></g>${plate('O',-.3,-.3)}${plate('R',.5,.4)}<g>${this.K}</g><g>${this.T}</g><g data-l="route"></g></g>
+    <path d="M0 0H1000V1200H0z" fill="none" stroke="#111" stroke-width="1.5"/>
+    <g fill="#fff" text-anchor="middle" font-size="24" font-weight="800">${b}${pill(-22,600,J.w,1)}${pill(1022,600,J.e,1)}${pill(500,-24,J.n)}${pill(500,1222,J.s)}</g>
+    <path d="M-44 -132H146V-60H-44z" fill="#111"/><text x="51" y="-81" fill="#fff" text-anchor="middle" font-size="42" font-weight="800" style="font-stretch:78%">Map ${this.no}</text>
+    <path d="M160 -124H800V-66H160z" fill="#ee7f22"/><text x="480" y="-98" text-anchor="middle" font-size="23" font-weight="800" fill="#111" style="font-stretch:86%">${this.ad[0]}</text><text x="480" y="-76" text-anchor="middle" font-size="15.5" font-weight="600" fill="#111" style="font-stretch:88%">${this.ad[1]}</text>
+    <g font-size="10.5" font-weight="600" fill="#111" style="font-stretch:78%">${this.legend.map((l,i)=>`<g transform="translate(${814+(i>>2)*118} ${-117+(i&3)*15})">${l[1]}<text x="31" y="3.6">${l[0]}</text></g>`).join('')}</g></svg>`}
+}
+
+const POOL={
+usurper:'Usurper Pretender Gibbet Gallows Noose Halter Regicide Tyrant Coup Throne Sceptre Orb Crown Regent Decree Edict Herald Garrison Sentry Scaffold Drop Sway Banner Oath Purge Exile Ransom',
+queen:'Queen Nuptial Festoon Garland Procession Bridal Veil Consort Coronet Dowry Trousseau Ribbon Bunting Confetti Petal Cortege Canopy Fanfare Trumpet Carriage Page Bouquet Ring Vow Banns Anthem Lace Train Posy Tiara',
+tryst:'Adulterer Railing Dawn Leap Balcony Trellis Ladder Tryst Shutter Alibi Rendezvous Whisper Keyhole Curtain Latch Tiptoe Daybreak Cockcrow Paramour Intrigue Scandal Rumour Gossip Glove Sash Lattice Vine Pillow',
+cat:'Cat Gutter Eaves Whisker Tomcat Sill Window Ledge Prowl Tilt Slate Chimney Cornice Downpipe Gable Dormer Rooftop Parapet Weathercock Pounce Purr Tabby Paw Tail Mouser Skylight Flue Soot',
+gun:'Gunboat Broadside Cannon Range Shell Fuse Battery Powder Bombard Salvo Recoil Muzzle Grapeshot Signal Semaphore Lookout Spyglass Horizon Ensign Anchor Capstan Hawser Keel Rudder Funnel Stoker Bosun Mast',
+nets:'Net Mesh Mender Knot Twine Needle Cork Float Herring Sardine Trawl Seine Creel Mackerel Hearsay Yarn Rip Darn Splice Tar Bollard Swaddling Foundling Cradle Jetty Mooring Oar Bait Gull Brine',
+measure:'Fathom Cubit Span Furlong Chain Rod Perch Ell League Yardstick Inch Link Pace Plumb Level Theodolite Gunter Compass Protractor Dividers Gauge Gradient Degree Minute Chord Radius Tangent Sextant Benchmark Datum Bearing Offset Traverse Height Depth Width Girth Stride Handspan Tally Ledger Ruler Caliper Azimuth',
+memory:'Remembrance Recollection Mnemonic Souvenir Keepsake Memento Anniversary Elegy Epitaph Yesteryear Bygone Heirloom Relic Reminiscence Nostalgia Lethe Almanac Annal Chronicle Archive Diary Memoir Legend Echo Trace Vestige Residue Imprint Palimpsest Hindsight Retrospect Formerly Erstwhile Once Then Since Ago Lately Olden Antique Token Locket Album Refrain',
+fabric:'Stair Step Tread Riser Banister Landing Flight Newel Arcade Arch Vault Pier Colonnade Curve Zinc Scale Tile Shingle Rivet Solder Grating Lightning Antenna Flagpole Pennant Halyard Scratch Notch Indent Scroll Groove Chisel Corner Kerb Cobble Lintel Threshold Baluster Spandrel Keystone Volute Finial Cupola Pilaster',
+sponge:'Sponge Soak Wave Tide Swell Foam Ebb Flood Pore Sop Damp Seep',
+palm:'Girdle Bracelet Thumb Knuckle Palm Wrist Finger Nail Crease Whorl Loop Callus'};
+
+return function(){
+  const R=rnd(4041),pick=a=>a[floor(R()*a.length)];
+  const S=new Atlas({no:4,id:'zaira',name:'Zaira',kind:'Cities and memory 3',bare:1,joins:{n:2,e:5,s:7,w:0},
+    ad:['ZAIRA WEIGHTS & MEASURES','Lamp posts, railings, gutters and gun ranges measured. Nothing forgotten'],
+    note:'Zaira is made of the relationships between the measurements of its space and the events of its past. Six of them are tied in red on the sheet.'});
+  const pools={};for(const k in POOL){const a=POOL[k].split(' ');for(let i=a.length-1;i>0;i--){const j=floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}pools[k]=a}
+
+  /* ── the ground: coast, creek from Map 2, walls, and the four lines of the hand ── */
+  const coast=[...cr([[1040,917],[1000,919],[930,926],[862,950],[800,984],[742,998],[700,990],[668,964],[651,932]],false,8),[645,918],[430,918],
+    ...cr([[424,932],[412,956],[398,1000],[382,1058],[352,1108],[304,1142],[258,1150],[214,1120],[190,1060],[184,990],[160,920],[122,850],[96,770],[90,690],[72,600],[60,520],[42,430],[20,340],[-4,268],[-40,250]],false,8)];
+  const landP=[...coast,[-40,-40],[1040,-40]],isLand=(x,y)=>inP(x,y,landP);
+  const creek=cr([[190,-40],[193,0],[197,55],[180,120],[135,175],[85,215],[45,262],[8,300],[-30,332]],false,8);
+  const wall=cr([[430,903],[340,860],[290,760],[270,640],[270,520],[285,400],[330,300],[450,270],[580,262],[710,275],[810,320],[850,420],[860,540],[850,660],[820,780],[760,860],[690,903]],false,10);
+  const inWall=(x,y)=>inP(x,y,wall),dW=(x,y)=>near(wall,x,y)[0];
+  const heart=cr([[1040,516],[1000,515],[930,512],[858,500],[760,478],[660,455],[560,438],[480,415],[425,380],[395,330],[380,284],[368,230],[352,170],[342,134]],false,8);
+  const head=cr([[62,452],[150,468],[220,488],[272,500],[340,515],[430,545],[530,580],[640,625],[740,680],[800,730],[836,768],[880,806],[930,850],[958,904]],false,8);
+  const fate=cr([[572,903],[578,800],[574,700],[570,600],[566,500],[563,440],[560,350],[560,264],[558,200],[556,142]],false,8);
+  const life=cr([[232,196],[222,300],[240,400],[262,470],[276,506],[310,570],[360,650],[420,730],[470,800],[497,858],[503,893],[478,909],[440,911],[408,928],[386,972],[368,1030],[340,1085],[300,1118],[284,1124]],false,8);
+  const inner=L=>L.filter(q=>inWall(q[0],q[1])),side=(L,x,y)=>near(L,x,y)[1];
+  const heartI=inner(heart),headI=inner(head),fateI=inner(fate),lifeI=inner(life).filter(q=>q[1]<895);
+  let X0=fate[0],xd=1e9;for(const q of fate){const d=near(heart,q[0],q[1])[0];if(d<xd){xd=d;X0=q}}   /* where Fate crosses Heart */
+  const GB=[120,1105],RNG=hyp(X0[0]-GB[0],X0[1]-GB[1]),MT=[356,768];
+  const zone=(x,y)=>{if(side(heart,x,y)>0)return side(fate,x,y)>0?'MER':'JUP';const e=side(fate,x,y)>0;if(side(head,x,y)<0)return e?'QUE':'QUW';return e?'LUN':side(lifeI,x,y)>0?'VEN':'TRI'};
+  const parkE=cr([[905,-30],[900,10],[880,90],[900,200],[880,290],[930,338],[1000,351],[1040,354]],false,8),parkP=[...parkE,[1040,-40]];
+  const fr=x=>118+14*sin(x/70);
+  const sub=(x,y)=>x>-2&&x<1003&&y<1202&&y>fr(x)-36&&!inP(x,y,parkP)&&isLand(x,y)&&!inWall(x,y)&&dW(x,y)>18.5&&near(coast,x,y)[0]>9&&near(parkE,x,y)[0]>2.5&&(y>340||(c=>c[1]<0&&c[0]>8)(near(creek,x,y)));
+  const SEED=[
+    {id:'STA',o:[250,255],ang:-.31,a:64,b:25,r:230,th:['fabric','measure'],steps:1,places:[{t:'Stairbuilders’|Guild'},{t:'Landing|Res.',c:'G'},{t:'State Sch.'}]},
+    {id:'ARC',o:[470,205],ang:.1,a:74,b:26,r:230,th:['fabric','measure'],places:[{t:'Arcade|Markets'},{t:'Colonnade|Gardens',c:'G',n:2},{t:'Surveyors’|Coll.'},{t:'Sch.'}]},
+    {id:'ZIN',o:[705,200],ang:.42,a:70,b:25,r:250,th:['fabric','measure','memory'],places:[{t:'Zinc|Works',n:2},{t:'Rivet|Res.',c:'G'},{t:'Roof Scale|Factory'},{t:'Sch.'}]},
+    {id:'GAR',o:[925,412],ang:0,a:58,b:27.5,r:190,jit:0,edge:[357,412],th:['queen','memory'],places:[{t:'Tennis',c:'G'},{t:'Sch.'}]},
+    {id:'KEE',o:[930,710],ang:0,a:62,b:37.5,r:250,jit:0,edge:[710,785],th:['memory'],places:[{t:'Old|Cemetery',c:'G',n:2},{t:'Museum of|Yesterdays'},{t:'Memorial|Hall'},{t:'Library'}]},
+    {id:'SPO',o:[872,872],ang:-.31,a:66,b:24,r:200,th:['sponge','nets','memory'],places:[{t:'Sponge|Divers'},{t:'Bowling|Green',c:'G'},{t:'Tide|Baths',c:'B'}]},
+    {id:'NET',o:[178,640],ang:1.43,a:60,b:24,r:260,th:['nets','gun','measure'],places:[{t:'Cork &|Float Wks'},{t:'Twine|Stores'},{t:'Tar|Yard'},{t:'Pilot|Stn'}]},
+    {id:'SWA',o:[252,878],ang:.92,a:58,b:24,r:170,th:['nets','memory'],places:[{t:'Foundling|Hospital'},{t:'Cradle|Res.',c:'G'}]},
+    {id:'CAP',o:[302,1040],ang:-.98,a:56,b:24,r:180,th:['gun','measure'],places:[{t:'Cape|Battery',n:2},{t:'Powder|Magazine'},{t:'Signal|Stn'}]}];
+  const seedOf=(x,y)=>{let m=1e18,k=0;SEED.forEach((s,i)=>{const d=(x-s.o[0])**2+(y-s.o[1])**2;if(d<m){m=d;k=i}});return k};
+  SEED.forEach((s,i)=>{s.cross=.78;s.minL=16;s.in=(x,y)=>seedOf(x,y)===i&&sub(x,y)&&(x<978||(s.edge||[]).some(e=>abs(y-e)<3))});
+  const mtR=(x,y)=>hyp(x-MT[0],y-MT[1]);
+  const PALM=[
+    {id:'JUP',o:[470,345],ang:.38,a:60,b:23,r:190,th:['usurper','measure'],places:[{t:'Usurper’s|Palace',n:2},{t:'Old|Garrison'},{t:'Gallows|Yard'},{t:'Court of|Decrees'}]},
+    {id:'MER',o:[700,372],ang:-.19,a:62,b:23,r:200,th:['tryst','measure'],places:[{t:'Registry of|Marriages'},{t:'Balcony|Theatre'},{t:'Cockcrow|Market'},{t:'Mint'}]},
+    {id:'QUW',o:[420,470],ang:.3,a:58,b:22,r:190,th:['queen','memory'],places:[{t:'Dowry|Office'},{t:'Garland|Market'}]},
+    {id:'QUE',o:[700,560],ang:.3,a:60,b:23,r:210,th:['queen','memory'],places:[{t:'Cathedral of|the Nuptials',n:2},{t:'Queen’s|Gardens',c:'G',n:2},{t:'Weights &|Measures'},{t:'Procession|Hall'}]},
+    {id:'LUN',o:[700,790],ang:.52,a:60,b:23,r:210,th:['nets','sponge','memory'],places:[{t:'Fish|Market'},{t:'Net|Lofts'},{t:'Menders’|Hall'},{t:'Sea|Baths',c:'B'},{t:'Sailors’|Rest'}]},
+    {id:'TRI',o:[500,720],ang:1.12,a:56,b:22,r:200,th:['cat','fabric'],places:[{t:'Roofers’|Hall'},{t:'Chimney|Sweeps'},{t:'Cats’|Home'},{t:'Weathercock|Sq.',c:'G'}]},
+    {id:'VEN',o:[380,720],ang:1.0,a:52,b:22,r:200,th:['palm','tryst'],places:[{t:'Lovers’|Walk',c:'G'}]}];
+  PALM.forEach(s=>{s.cross=.8;s.minL=14;s.warp=4;const rail=s.id==='VEN'||s.id==='TRI';
+    s.in=(x,y)=>inWall(x,y)&&zone(x,y)===s.id&&dW(x,y)>4&&hyp(x-X0[0],y-X0[1])>13&&(!rail||near(lifeI,x,y)[0]>4)&&(s.id!=='VEN'||mtR(x,y)>70)});
+
+  /* ── streets: every district is a ruled grid with its own bearing, cut where the district ends ── */
+  const streets=[],blocks=[];
+  const grid=d=>{const cs=cos(d.ang),sn=sin(d.ang),w=d.warp??.9,ph=d.o[0]*.013,[ox,oy]=d.o;
+    const G=(u,v)=>{const x=ox+u*cs-v*sn,y=oy+u*sn+v*cs;return[x+w*(sin(y/61+ph)+.6*sin(x/37+y/53)),y+w*(sin(x/67+ph*2)+.6*sin(y/41-x/59))]};
+    const K=ceil(d.r/d.b),vs=[],ok=(u,v)=>{const p=G(u,v);return d.in(p[0],p[1])};for(let k=-K;k<=K+1;k++)vs.push(k*d.b+(d.jit??.13)*d.b*(R()-.5)*2);
+    const bl=[];
+    for(const b of d.places||[]){const len=b.len||max(24,...b.t.split('|').map(s=>tw(s,'e')+7)),nb=b.n||1;
+      for(let tr=0;tr<90;tr++){const k=floor(R()*(vs.length-nb)),u0=(R()*2-1)*(d.r-len),v0=vs[k],v1=vs[k+nb];
+        if(bl.some(q=>k<q.k+q.nb&&k+nb>q.k&&u0<q.u1+14&&u0+len>q.u0-14))continue;
+        let good=1;for(let i=0;i<=4&&good;i++)for(const v of[v0+2,(v0+v1)/2,v1-2])if(!ok(u0+len*i/4,v))good=0;
+        if(!good)continue;bl.push({k,nb,u0,u1:u0+len,v0,v1,...b});break}}
+    const J=ceil(d.r/d.a),uj=[];for(let j=-J;j<=J+1;j++)uj.push(j*d.a+(R()-.5)*d.a*.3);
+    vs.forEach((v,i)=>{let run=null,prev=false,pu=-d.r;const gp=uj.map(()=>R()<(d.gap??.13)),free=u=>{const j=uj.findIndex(q=>q>u);return!(j>0&&gp[j-1])&&!bl.some(q=>q.nb>1&&i>q.k&&i<q.k+q.nb&&u>q.u0-1&&u<q.u1+1)},T=u=>free(u)&&ok(u,v),
+      flush=()=>{if(run&&run.length>1){const p=simp(run,.2);if(plen(p)>=d.minL)streets.push({p,d,kind:'u'})}run=null};
+      for(let u=-d.r;u<=d.r;u+=3){const o=T(u);
+        if(o!==prev&&u>-d.r){let lo=pu,hi=u;for(let it=0;it<6;it++){const m=(lo+hi)/2;T(m)===prev?lo=m:hi=m}if(prev){run.push(G(lo,v));flush()}else run=[G(hi,v)]}
+        if(o)(run||(run=[])).push(G(u,v));prev=o;pu=u}
+      flush()});
+    const by={};
+    for(let j=-J;j<=J;j++){const u=uj[j+J];for(let i=0;i<vs.length-1;i++){
+      if(R()>d.cross||bl.some(q=>i>=q.k&&i<q.k+q.nb&&u>q.u0-2&&u<q.u1+2))continue;const us=u+(d.steps?0:(i%3===1?d.a*.42:0));
+      if(!(ok(us,vs[i])&&ok(us,vs[i+1])&&ok(us,(vs[i]+vs[i+1])/2)))continue;(by[j+'/'+(us===u?0:i)]??=[]).push([i,us])}}
+    for(const k in by){const a=by[k];let s=0;for(let i=1;i<=a.length;i++)if(i===a.length||a[i][0]!==a[i-1][0]+1){const p=[];for(let q=s;q<i;q++){const[b,u]=a[q];if(q===s)p.push(G(u,vs[b]));p.push(G(u,(vs[b]+vs[b+1])/2),G(u,vs[b+1]))}streets.push({p:simp(p,.2),d,kind:'x',steps:d.steps});s=i}}
+    for(const q of bl){const e=1.7,p=[];for(let i=0;i<=4;i++)p.push(G(q.u0+e+(q.u1-q.u0-2*e)*i/4,q.v0+e));for(let i=4;i>=0;i--)p.push(G(q.u0+e+(q.u1-q.u0-2*e)*i/4,q.v1-e));
+      let a=d.ang;while(a>PI/2)a-=PI;while(a<=-PI/2)a+=PI;if(abs(a)>1.05&&q.v1-q.v0>max(...q.t.split('|').map(s=>tw(s,'e')))+3)a+=a>0?-PI/2:PI/2;blocks.push({p,m:G((q.u0+q.u1)/2,(q.v0+q.v1)/2),a,...q})}};
+  [...PALM,...SEED].forEach(grid);
+  /* Venus is a hill: ring streets, and flights of steps up it */
+  const ringS=[];for(const rr of[24,43,62]){const p=[];for(let i=0;i<=60;i++){const a=i/60*2*PI,q=rr*(1+.07*sin(a*3+rr)+.05*sin(a*5));p.push([MT[0]+cos(a)*q,MT[1]+sin(a)*q*.94])}
+    let run=[];const V=PALM[6],okV=(x,y)=>inWall(x,y)&&zone(x,y)==='VEN'&&dW(x,y)>4&&near(lifeI,x,y)[0]>4;for(const q of p){if(okV(q[0],q[1]))run.push(q);else{if(run.length>3)ringS.push(run);run=[]}}if(run.length>3)ringS.push(run);
+    for(const q of ringS.splice(0))streets.push({p:q,d:V,kind:'u',ring:1})}
+  for(let i=0;i<11;i++){const a=i/11*2*PI+.2,r0=i%2?24:9,r1=i%3?62:43;streets.push({p:[[MT[0]+cos(a)*r0,MT[1]+sin(a)*r0*.94],[MT[0]+cos(a)*r1,MT[1]+sin(a)*r1*.94]],d:PALM[6],kind:'x',steps:1})}
+
+  for(const y of[357,412,710,785])streets.push({p:[[972,y],[1003,y]],d:SEED[3],kind:'x',stub:1});
+  /* collectors run where two estates meet */
+  const coll=[];
+  for(let i=0;i<SEED.length;i++)for(let j=i+1;j<SEED.length;j++){const a=SEED[i].o,b=SEED[j].o,mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,l=hyp(b[0]-a[0],b[1]-a[1]),dx=-(b[1]-a[1])/l,dy=(b[0]-a[0])/l;let run=[];
+    const end=()=>{if(run.length>12)coll.push(run);run=[]};
+    for(let t=-520;t<=520;t+=3){const x=mx+dx*t,y=my+dy*t,d0=(x-a[0])**2+(y-a[1])**2;if(sub(x,y)&&x<978&&y>fr(x)&&SEED.every((s,k)=>k===i||k===j||(x-s.o[0])**2+(y-s.o[1])**2>d0+1))run.push([x,y]);else end()}end()}
+  const border=[[978,354],[979,520],[977,700],[978,905]].filter(q=>sub(q[0]-4,q[1])||1);
+  const ring=off(wall,-17.5).filter(q=>isLand(q[0],q[1])&&near(coast,q[0],q[1])[0]>7&&q[1]<905);
+  const espl=off(coast,8.5),esA=espl.filter(q=>q[0]>652&&q[0]<1003),esB=espl.filter(q=>q[0]<422&&q[0]>-2&&(q[1]>334||q[0]>20)&&near(creek,q[0],q[1])[0]>9);
+  const dock=[[428,903],[692,903]];
+
+  /* ── flat inks ── */
+  const sea=D(coast)+'L-40 1240L1040 1240z';
+  S.C+=`<path d="${sea}" fill="${INK.CT}"/><path d="${D(coast)}" fill="none" stroke="${INK.C}" stroke-width="1.3"/>`;S.K+=`<path d="${D(creek)}" fill="none" stroke="${INK.CT}" stroke-width="9"/><path d="${D(off(creek,4.6))}${D(off(creek,-4.6))}" fill="none" stroke="${INK.C}" stroke-width=".9"/>`;
+  const wild=[[-40,-40],[905,-40],...Array.from({length:36},(_,i)=>[905-i*20,fr(905-i*20)-4]),...creek.filter(q=>q[1]>108),[-40,340]];
+  S.Y+=`<path d="${D(wild)}z" fill="${INK.BUFF}"/><path d="${D(cut(off(coast,7),0,430))}" fill="none" stroke="${INK.SAND}" stroke-width="13"/>`;
+  const green=(d,x='')=>{S.Y+=`<path d="${d}" fill="${INK.Y}" ${x}/>`;S.C+=`<path d="${d}" fill="${INK.CG}" ${x}/>`;S.G+=`<path d="${d}" fill="${INK.G}" ${x}/>`};
+  green(D(parkP)+'z');
+  const glacis=off(wall,-8.4);S.Y+=`<path d="${D(glacis)}" fill="none" stroke="${INK.Y}" stroke-width="13.6"/>`;S.C+=`<path d="${D(glacis)}" fill="none" stroke="${INK.CG}" stroke-width="13.6"/>`;S.G+=`<path d="${D(glacis)}" fill="none" stroke="${INK.G}" stroke-width="13.6"/>`;
+  { const cb=cut(off(creek,-9),105,plen(creek)-70);S.Y+=`<path d="${D(cb)}" fill="none" stroke="${INK.Y}" stroke-width="7"/>`;S.C+=`<path d="${D(cb)}" fill="none" stroke="${INK.CG}" stroke-width="7"/>`;S.G+=`<path d="${D(cb)}" fill="none" stroke="${INK.G}" stroke-width="7"/>` }
+  S.Y+=`<path d="${D(heartI)}${D(headI)}" fill="none" stroke="${INK.Y}" stroke-width="9.5"/>`;
+  for(const b of blocks){const d=D(b.p)+'z';if(b.c==='G')green(d);else if(b.c==='B')S.C+=`<path d="${d}" fill="${INK.C}"/>`;else S.Y+=`<path d="${d}" fill="${INK.Y}"/>`}
+  green(`M${MT[0]-9} ${MT[1]}a9 8.4 0 1 0 18 0a9 8.4 0 1 0 -18 0z`);
+  let tu='';for(let i=0;i<420;i++){const x=R()*1000,y=R()*340;if(isLand(x,y)&&x<900&&(y<fr(x)-44||(x<200&&near(creek,x,y)[1]>0&&near(creek,x,y)[0]>10)))tu+=`M${F(x-3)} ${F(y)}l-1.5 -4M${F(x)} ${F(y)}v-5.5M${F(x+3)} ${F(y)}l1.5 -4`}
+  S.K+=`<path d="${tu}" fill="none" stroke="#7d8a3a" stroke-width=".8" stroke-linecap="round"/>`;
+
+  /* ── line work ── */
+  const prop=s=>{const m=pat(s.p,plen(s.p)/2);return !inWall(m[0],m[1])&&m[1]<fr(m[0])};
+  const W={u:{},x:{},l:{},p:{},t:{}},put=(k,q,d)=>{const t=floor(q[0]/200)+'_'+floor(q[1]/200);W[k][t]=(W[k][t]||'')+d},tiles=(k,x)=>Object.values(W[k]).map(d=>`<path d="${d}" ${x}/>`).join('');
+  for(const s of streets){s.L=plen(s.p);s.prop=prop(s);const d=D(wob(s.p)),m=pat(s.p,s.L/2);if(s.prop)put('p',m,d);else if(s.steps){put('l',m,d);let t='';walk(s.p,2.3,(x,y,a)=>{t+=`M${F(x-sin(a)*1.9)} ${F(y+cos(a)*1.9)}L${F(x+sin(a)*1.9)} ${F(y-cos(a)*1.9)}`});put('t',m,t)}else put(s.kind==='x'&&s.L<34?'l':s.kind,m,d);S.mark(s.p,.9,1)}
+  S.O+=`<g fill="none" stroke="${INK.O}" stroke-linecap="round" stroke-linejoin="round">${tiles('u','stroke-width="1.5"')}${tiles('x','stroke-width="1.3"')}${tiles('l','stroke-width="1"')}${tiles('p','stroke-width="1" stroke-dasharray="3 2.4" opacity=".8"')}</g>`;
+  S.K+=`<g fill="none" stroke="${INK.K}" stroke-width=".45">${tiles('t','')}</g>`;
+  const reds=[...coll,border,esA,esB];S.R+=`<path d="${reds.map(p=>D(wob(p,.5))).join('')}" fill="none" stroke="${INK.R}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;reds.forEach(p=>S.mark(p,1.3,2));
+  const tram=p=>`<path d="${D(p)}" stroke="${INK.K}" stroke-width="3.3"/><path d="${D(p)}" stroke="${INK.P}" stroke-width="1.15" stroke-dasharray=".1 4.6" stroke-linecap="round"/>`;
+  S.K+=`<g fill="none" stroke-linejoin="round"><path d="${D(ring)}${D(dock)}" stroke="${INK.K}" stroke-width="2.1"/>${tram(heart)}${tram(head)}${tram(fate)}<path d="${D(life)}" stroke="${INK.K}" stroke-width="2.9"/><path d="${D(life)}" stroke="${INK.P}" stroke-width="1.2" stroke-dasharray="5 4.5"/><path d="${D(wall)}" stroke="${INK.K}" stroke-width="2.6"/></g>`;
+  [heart,head,fate].forEach(p=>S.mark(p,2,2));S.mark(life,1.8,2);S.mark(ring,1.4,2);S.mark(dock,1.4,2);S.mark(wall,1.7,2);
+  /* bastions, and a gate wherever a line goes through the wall */
+  let bas='';const WL=plen(wall);for(let d=62;d<WL-40;d+=97){const[x,y,a]=pat(wall,d),tx=cos(a),ty=sin(a),nx=ty,ny=-tx,P=(u,v)=>[x+tx*u+nx*v,y+ty*u+ny*v];
+    if([heart,head,fate,life].some(L=>near(L,x,y)[0]<26)){d-=62;continue}const p=[P(-10,0),P(-12.5,7.5),P(0,13.5),P(12.5,7.5),P(10,0)];bas+=D(p);S.mark(p,2,2)}
+  S.K+=`<path d="${bas}" fill="${INK.P}" stroke="${INK.K}" stroke-width="1.7" stroke-linejoin="miter"/>`;
+  const gates=[];for(const[L,nm]of[[heart,['Desire Gate','Index Gate']],[head,['Thumb Gate','Moon Gate']],[fate,['Middle Gate']],[life,['','Wrist Gate']]]){let was=inWall(L[0][0],L[0][1]),k=0;for(let i=1;i<L.length;i++){const now=inWall(L[i][0],L[i][1]);if(now!==was){const a=atan2(L[i][1]-L[i-1][1],L[i][0]-L[i-1][0]);if(nm[k])gates.push([L[i][0],L[i][1],a,nm[k]]);k++;was=now}}}
+  for(const[x,y,a]of gates)for(const k of[-1,1])S.K+=`<rect x="-2.2" y="-2.2" width="4.4" height="4.4" transform="translate(${F(x-sin(a)*5.2*k)} ${F(y+cos(a)*5.2*k)})rotate(${F(a*180/PI)})" fill="${INK.K}"/>`;
+
+  /* ── the six ties, in red ── */
+  const shield=(x,y,n)=>`<g transform="translate(${F(x)} ${F(y)})"><path d="M-4.4 -5h8.8v5.4q0 3.6 -4.4 5q-4.4 -1.4 -4.4 -5z" fill="${INK.R}" stroke="${INK.K}" stroke-width=".5"/><text y="2" text-anchor="middle" font-size="6.6" font-weight="800" fill="#fff">${n}</text></g>`;
+  const pin=(x,y,n)=>{S.T+=shield(x,y,n);S.disc(x,y,6,2)};
+  const a0=atan2(-794,-98),a1=atan2(-111,792),arc=[];for(let i=0;i<=120;i++){const a=a0+(a1-a0)*i/120;arc.push([GB[0]+cos(a)*RNG,GB[1]+sin(a)*RNG])}
+  S.R+=`<path d="${D(arc)}" fill="none" stroke="${INK.R}" stroke-width="1.2" stroke-dasharray="7 3.5"/>`;S.mark(arc,1,1);
+  const miles=RNG/400,ml=(abs(miles-Math.round(miles))<.06?Math.round(miles):miles.toFixed(1))+' MILES';
+  for(const[t,s]of[[.085,1],[.83,1]])S.along(arc,'LIMIT OF THE GUNBOAT’S RANGE  '+ml,'h',{at:[t],sides:[s],pl:'R',ls:.9,gap:1.6,force:1});
+  /* the gunboat, beyond the cape */
+  S.K+=`<g transform="translate(${GB[0]} ${GB[1]}) rotate(-24)"><path d="M-13 0h26l-4 5h-19z" fill="${INK.K}"/><path d="M-6 0v-4h9v4M-1.5 -4v-5h3v5M3 -2.5l9 -3.5M-10 0v-8M-10 -8l5 1.5l-5 1.5" fill="none" stroke="${INK.K}" stroke-width="1"/></g>`;S.disc(GB[0],GB[1],16,2);
+  S.flat(GB[0]+4,GB[1]+17,['The usurper’s gunboat'],'e');pin(GB[0]+22,GB[1]-12,5);
+  /* the course of the queen's procession, with its festoons, along the Heart Line to the corner */
+  const hX=heartI.findIndex(q=>q[0]<X0[0]+4),course=off(heartI.slice(0,hX+1),-5.2);let fest='';walk(course,8,(x,y,a)=>{fest+=`M${F(x)} ${F(y)}q${F(cos(a)*4-sin(a)*-3.4)} ${F(sin(a)*4+cos(a)*-3.4)} ${F(cos(a)*8)} ${F(sin(a)*8)}`});
+  S.R+=`<path d="${fest}" fill="none" stroke="${INK.R}" stroke-width=".8"/>`;S.mark(course,2,1);
+  S.along(off(heartI.slice(0,hX+1),-6.5),'Course of the queen’s wedding procession','h',{at:[.42,.6,.3],sides:[-1],pl:'R',gap:2.2});
+  { const c=pat(course,plen(course)*.7);pin(c[0]-sin(c[2])*-9,c[1]+cos(c[2])*-9,2) }
+  /* the corner itself: too small to draw here, so it is marked and enlarged in the margin */
+  S.K+=`<path d="M${F(X0[0]-12)} ${F(X0[1]-12)}h24v24h-24z" fill="none" stroke="${INK.K}" stroke-width=".7"/>`;
+  S.R+=`<circle cx="${F(X0[0]-6.5)}" cy="${F(X0[1]-7)}" r="1.9" fill="${INK.R}"/>`;for(let i=-7;i<=7;i++)S.disc(X0[0]+i*1.8,X0[1],13,2);
+  pin(X0[0]-20,X0[1]-17,1);pin(X0[0]-21,X0[1]+18,3);pin(X0[0]+19,X0[1]+19,4);
+  S.flat(X0[0]+40,X0[1]-17,['Gibbet Cnr','see enlargement'],'e');S.idx('Gibbet Corner',X0[0],X0[1]);
+  /* the dock: three old men, their net, and the steps where the foundling was left */
+  const DK=[604,911];S.K+=`<g fill="${INK.K}"><circle cx="${DK[0]}" cy="${DK[1]}" r="1.2"/><circle cx="${DK[0]+4}" cy="${DK[1]+1}" r="1.2"/><circle cx="${DK[0]+8}" cy="${DK[1]}" r="1.2"/></g><path d="M${DK[0]+13} ${DK[1]-3}h13v6h-13zM${DK[0]+13} ${DK[1]-1}h13M${DK[0]+13} ${DK[1]+1}h7M${DK[0]+16} ${DK[1]-3}v6M${DK[0]+19} ${DK[1]-3}v6M${DK[0]+22} ${DK[1]-3}v2M${DK[0]+25} ${DK[1]-3}v6" fill="none" stroke="${INK.K}" stroke-width=".4"/>`;
+  S.disc(DK[0]+4,DK[1],5,2);S.disc(DK[0]+19,DK[1],8,2);S.flat(DK[0]+16,DK[1]+9,['Three old men, mending'],'e');pin(DK[0]-9,DK[1]+7,6);S.idx('Three Old Men',DK[0],DK[1]);
+  S.K+=`<path d="M548 916v7M551 916v7M554 916v7M557 916v7M546 918h13M546 921h13" fill="none" stroke="${INK.K}" stroke-width=".5"/>`;S.flat(528,927,['Foundling Steps'],'e');S.idx('Foundling Steps',552,919);
+
+  /* ── lettering, most important first ── */
+  const big=(p,t,at,sd=1)=>{const q=S.along(p,t,'c',{at,sides:[sd],ls:1.3,gap:4.2});if(q)S.idx(title(t),q[0],q[1])};
+  big(heartI,'HEART LINE',[.25,.3]);big(heart.slice(0,24),'HEART LINE',[.5]);big(heartI,'HEART LINE',[.8,.74]);big(headI,'HEAD LINE',[.3,.36],-1);big(headI,'HEAD LINE',[.78,.7],-1);
+  big(fateI,'FATE LINE',[.2,.26]);big(fateI,'FATE LINE',[.72,.66]);big(lifeI,'LIFE LINE',[.5,.42],-1);big(life.slice(0,40),'LIFE LINE',[.55]);
+  const med=(p,t,at,sd)=>{const q=S.along(p,t,'b',{at,sides:sd||[1,-1],ls:.5,gap:3.6});if(q)S.idx(title(t),q[0],q[1]);return q};
+  med(ring,'HIGH BASTIONS RD',[.12,.16],[1]);med(ring,'HIGH BASTIONS RD',[.5,.46],[1]);med(ring,'HIGH BASTIONS RD',[.84,.8],[1]);med(dock,'THE DOCK',[.78],[1]);
+  med(esA,'THE ESPLANADE',[.45,.6]);med(esB,'CAPE PDE',[.12,.2]);med(esB,'WEST SHORE RD',[.62,.7]);med(border,'BORDER RD',[.35,.7]);
+  for(const p of coll.sort((a,b)=>plen(b)-plen(a))){const n=pools.memory.find(n=>tw(n.toUpperCase()+' RD','b',.5)+8<plen(p));if(n){pools.memory.splice(pools.memory.indexOf(n),1);med(p,n.toUpperCase()+' RD')}}
+  /* stations on the Life Line */
+  const LL=plen(life);for(const[d,n,sd]of[[4,'Stairways',-1],[near(life.slice(0,60),276,506)&&315,'Thumb Gate',1],[520,'Venus',1],[742,'The Dock',1],[LL-6,'The Cape',-1]]){const[x,y,a]=pat(life,d);
+    S.R+=`<rect x="-5" y="-2" width="10" height="4" rx="2" transform="translate(${F(x)} ${F(y)})rotate(${F(a*180/PI)})" fill="${INK.R}" stroke="${INK.K}" stroke-width=".4"/>`;
+    const w=tw(n,'f'),ox=-sin(a)*sd,oy=cos(a)*sd,k=7+abs(ox)*w/2;S.flat(x+ox*k,y+oy*(7+abs(oy)*2),[n],'f');S.idx(n+' Station',x,y)}
+  for(const[x,y,a,n]of gates){const q=near(wall,x,y),ix=x<560?1:-1;S.flat(x+ix*(tw(n,'e')/2+9),y+(y<400?10:-9),[n],'e');S.idx(n,x,y)}
+  for(const b of blocks){const ls=b.t.split('|');S.flat(b.m[0],b.m[1],ls,'e',{a:b.a});S.idx(ls.join(' ').replace('Res.','Reserve').replace('Sch.','School').replace('Coll.','College').replace('Stn','Station').replace('Wks','Works').replace('Sq.','Square'),b.m[0],b.m[1]);
+    if(/Hospital/.test(b.t))S.R+=`<path d="M${F(b.p[0][0]+4)} ${F(b.p[0][1]+1.5)}v5M${F(b.p[0][0]+1.5)} ${F(b.p[0][1]+4)}h5" stroke="${INK.R}" stroke-width="1.6"/>`}
+  S.flat(MT[0],MT[1]-13,['Belvedere'],'e');S.idx('Belvedere',...MT);S.flat(965,150,['Nuptial','Park'],'e');S.idx('Nuptial Park',965,150);
+  S.K+=`<ellipse cx="948" cy="240" rx="22" ry="15" fill="none" stroke="${INK.K}" stroke-width=".5"/>`;S.flat(948,240,['Oval'],'e');S.flat(958,60,['Picnic Area'],'e');
+  S.along(cut(creek,60,250),'Third Day Creek','e',{at:[.5],sides:[1],gap:6.5,ls:.6});S.idx('Third Day Creek',170,140);
+  S.flat(600,97,['Hundredth Telling Estate (propd.)'],'e');
+  const take=(d,room,suf,c)=>{for(const k of d.th){const a=pools[k],i=a.findIndex(n=>tw((n+' '+suf).toUpperCase(),c)+3<=room);if(i>=0)return a.splice(i,1)[0]}};
+  for(const s of streets.sort((a,b)=>b.L-a.L)){if(s.prop||s.stub)continue;const lane=(s.kind==='x'&&s.L<62)||s.L<44,c=lane?'d':'a';
+    const suf=s.steps?'STEPS':s.ring?pick(['CR','TCE','CIRCUS']):s.kind==='x'&&s.L<40?pick(['LA','LA','PL','ROW','CT','WAY']):s.L>190?pick(['RD','ST','AV']):pick(['ST','ST','ST','ST','AV','TCE','GR']);
+    const n=take(s.d,s.L-1,suf,c);if(!n)continue;const N=n.toUpperCase(),full=N+' '+suf;let at;
+    if(s.L>tw(full,c)*2.7){at=S.beside(s.p,N,c,{at:[.3,.22,.38,.46]});if(at)S.beside(s.p,suf,c,{at:[.72,.8,.64,.88]})}
+    at=at||S.beside(s.p,full,c);if(at)S.idx(title(n)+' '+title(suf),at[0],at[1]);else pools[s.d.th[0]].push(n)}
+
+  /* ── small furniture: lamp posts, lightning rods, flagpoles, one-way lanes ── */
+  let lamps='',rods='',flags='',ways='',nl=0,nr=0;
+  for(const s of streets){if(s.prop)continue;for(const q of[s.p[0],s.p[s.p.length-1]])if(s.kind==='u'&&R()<.2&&S.clear(q[0],q[1],2.2)){lamps+=`M${F(q[0]-1.5)} ${F(q[1])}a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0`;S.disc(q[0],q[1],2,2);nl++}
+    if(R()<.42){const[x,y,a]=pat(s.p,s.L*(.2+R()*.6)),k=R()<.5?3.4:-3.4,X=x-sin(a)*k,Y=y+cos(a)*k;if(S.peek(X,Y,1.5)>=0){rods+=`M${F(X-1)} ${F(Y)}a1 1 0 1 0 2 0a1 1 0 1 0 -2 0`;S.disc(X,Y,1.6,2);nr++}}
+    if(s.kind==='x'&&s.d.warp&&!s.steps&&R()<.22){const[x,y,a]=pat(s.p,s.L*.5);if(S.peek(x,y,2.4)>=0){ways+=`<path d="M-2.6 0h5.2M.6 -1.5l2 1.5l-2 1.5" transform="translate(${F(x-sin(a)*2.2)} ${F(y+cos(a)*2.2)})rotate(${F(a*180/PI+(R()<.5?180:0))})"/>`;S.disc(x,y,2.6,2)}}}
+  for(const b of blocks)if(b.c!=='G'&&b.c!=='B'){const[x,y]=b.p[b.p.length-1];flags+=`<path transform="translate(${F(x+3)} ${F(y-3.2)})" d="M0 -2.4L.7 -.8L2.3 -.7L1.1 .4L1.5 2L0 1.1L-1.5 2L-1.1 .4L-2.3 -.7L-.7 -.8z"/>`}
+  S.R+=`<path d="${lamps}" fill="${INK.R}"/><g fill="${INK.R}">${flags}</g><g fill="none" stroke="${INK.R}" stroke-width=".7">${ways}</g>`;S.K+=`<path d="${rods}" fill="${INK.K}"/>`;
+
+  /* ── district names overprint in the blue plate ── */
+  for(const[x,y,t,s,rot,ls]of[[590,552,'ZAIRA',50,17,16],[452,352,'JUPITER',21,22,5],[712,392,'MERCURY',21,-11,5],[700,806,'LUNA',26,30,9],[372,842,'VENUS',17,-38,5],[488,712,'THE TRIANGLE',15,64,3],
+    [246,330,'STAIRWAYS',17,-72,3],[462,214,'ARCADES',22,6,6],[716,216,'ZINC SCALES',21,24,4],[930,446,'GARLAND',16,0,2],[936,668,'KEEPSAKE',19,-90,5],[874,908,'SPONGE FLATS',15,-17,2],[168,650,'NETS',22,-98,8],[262,884,'SWADDLING',14,53,2],[306,1046,'THE CAPE',18,-56,4],
+    [520,52,'WILD REGIONS',20,0,6],[548,992,'THE HARBOUR',15,0,5],[92,1012,'BEYOND THE CAPE',13,-72,3]])
+    S.N+=`<text class="zs" x="${x}" y="${y}" font-size="${s}" letter-spacing="${ls}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${t}</text>`;
+
+  /* ── margin: the corner enlarged, and the table of ties ── */
+  const bx=770,by=1050,bw=222,bh=142,cx=bx+118,cy=by+74,tx=(x,y,t,o='')=>`<text x="${F(x)}" y="${F(y)}" ${o}>${t}</text>`;
+  let I=`<path d="M${bx} ${by}h${bw}v${bh}h${-bw}z" fill="${INK.P}" stroke="${INK.K}" stroke-width=".9"/><path d="M${bx} ${by}h${bw}v12h${-bw}z" fill="${INK.K}"/>${tx(bx+6,by+8.8,'ENLARGEMENT','font-size="6.4" font-weight="800" fill="#fff" letter-spacing=".8"')}${tx(bx+bw-6,by+8.8,'GIBBET CORNER  '+gref(...X0),'font-size="6.4" font-weight="800" fill="#fff" text-anchor="end" letter-spacing=".5"')}`;
+  I+=`<g fill="${INK.Y}" stroke="${INK.K}" stroke-width=".6"><path d="M${bx+5} ${by+17}H${cx-10}V${cy-10}H${bx+5}z"/><path d="M${cx+10} ${by+17}H${bx+bw-5}V${cy-10}H${cx+10}z"/><path d="M${bx+5} ${cy+10}H${cx-10}V${by+bh-5}H${bx+5}z"/><path d="M${cx+10} ${cy+10}H${bx+bw-5}V${by+bh-5}H${cx+10}z"/></g>`;
+  I+=`<g fill="none"><path d="M${bx+1} ${cy}H${bx+bw-1}M${cx} ${by+13}V${by+bh-1}" stroke="${INK.K}" stroke-width="2.6"/><path d="M${bx+1} ${cy}H${bx+bw-1}M${cx} ${by+13}V${by+bh-1}" stroke="${INK.P}" stroke-width=".9" stroke-dasharray=".1 4" stroke-linecap="round"/>`;
+  let fs='';for(let x=cx+14;x<bx+bw-10;x+=9)fs+=`M${x} ${cy-8.6}q4.5 3.6 9 0M${x} ${cy+8.6}q4.5 -3.6 9 0`;
+  I+=`<path d="${fs}" stroke="${INK.R}" stroke-width=".7"/><path d="M${cx-14} ${cy-13}L${cx-30} ${cy+11.5}" stroke="${INK.R}" stroke-width=".7"/>`;
+  let rl='';for(let x=cx-70;x<=cx-14;x+=3)rl+=`M${x} ${cy+10}v3.2`;I+=`<path d="M${cx-70} ${cy+11.6}H${cx-14}${rl}" stroke="${INK.K}" stroke-width=".55"/><path d="M${cx-11.6} ${cy+16}V${cy+52}M${cx-13.4} ${cy+16}V${cy+52}" stroke="${INK.K}" stroke-width=".5"/>`;
+  I+=`<path d="M${cx-17} ${cy+44}V${cy+22}M${cx-18.6} ${cy+25}l1.6 -3l1.6 3" stroke="${INK.R}" stroke-width=".7"/><path d="M${cx-12.5} ${cy+52}l-4 3l5 -.5l-2 4.5l3.5 -3.5l2.5 4l-.5 -5l4.5 -.5l-4.5 -2z" stroke="${INK.R}" stroke-width=".6" fill="${INK.P}"/></g>`;
+  I+=`<circle cx="${cx-14}" cy="${cy-13}" r="2.3" fill="${INK.R}" stroke="${INK.K}" stroke-width=".4"/><rect x="${cx-24}" y="${cy+14.5}" width="7" height="5" fill="${INK.P}" stroke="${INK.K}" stroke-width=".6"/>`;
+  const it='font-size="4.9" font-style="italic" font-weight="600" style="font-stretch:78%"',cp='font-size="5.6" font-weight="800" letter-spacing=".8" style="font-stretch:84%"';
+  I+=tx(cx-19,cy-15,'Lamp post',it+' text-anchor="end"')+tx(cx-31,cy+1.6,'the line',it+' text-anchor="end" fill="'+INK.R+'"')+tx(cx-73,cy+13.6,'Railing',it+' text-anchor="end"')+tx(cx-27,cy+19.6,'the same window',it+' text-anchor="end"')+tx(cx-21,cy+33,'Guttering',it+' text-anchor="end"')+tx(cx-21,cy+38.5,'(one way: cat)',it+' text-anchor="end" fill="'+INK.R+'"')+tx(cx-20,cy+57.5,'destroyed',it+' text-anchor="end" fill="'+INK.R+'"');
+  I+=tx(cx+52,cy-12.5,'Course of the procession',it+' text-anchor="middle" fill="'+INK.R+'"')+tx(cx+56,cy+3.4,'HEART LINE',cp+' text-anchor="middle" fill="#fff" stroke="'+INK.K+'" stroke-width="2.6" paint-order="stroke"')+`<text transform="translate(${cx+2} ${by+40}) rotate(-90)" ${cp} text-anchor="middle" fill="#fff" stroke="${INK.K}" stroke-width="2.6" paint-order="stroke">FATE LINE</text>`;
+  I+=shield(cx-50,cy-17,1)+shield(cx+19,cy-22,2)+shield(cx-90,cy+26,3)+shield(cx-54,cy+35,4);
+  const qx=428,qw=334,rows=[['Height of the lamp post','the hanged usurper’s feet, and how far they swung clear of the ground',gref(...X0)],['The line from lamp post to railing','the festoons along the course of the queen’s wedding procession',gref(X0[0]+90,X0[1])],['Height of the railing','the leap of the adulterer who climbed over it at dawn',gref(...X0)],['Tilt of the guttering','a cat’s way along it, and in at the same window',gref(...X0)],['Range of the gunboat’s guns','the bomb that carried the guttering away',gref(...GB)],['Rips in the fish net','three old men on the dock, mending, telling it for the hundredth time',gref(...DK)]];
+  I+=`<path d="M${qx} ${by}h${qw}v${bh}h${-qw}z" fill="${INK.P}" stroke="${INK.K}" stroke-width=".9"/><path d="M${qx} ${by}h${qw}v12h${-qw}z" fill="${INK.K}"/>${tx(qx+6,by+8.8,'TIES','font-size="6.4" font-weight="800" fill="#fff" letter-spacing=".8"')}${tx(qx+qw-6,by+8.8,'EACH MEASUREMENT OF THE CITY, AND THE EVENT IT IS TIED TO','font-size="5.2" font-weight="700" fill="#fff" text-anchor="end" letter-spacing=".4" style="font-stretch:80%"')}`;
+  rows.forEach((r,i)=>{const y=by+25+i*17.2;I+=shield(qx+10,y-1,i+1)+tx(qx+19,y-1.8,r[0],'font-size="5.5" font-weight="700" style="font-stretch:80%"')+tx(qx+19,y+4.6,r[1],it)+tx(qx+qw-7,y+1.6,r[2],'font-size="6" font-weight="800" text-anchor="end" style="font-stretch:80%"')+(i?`<path d="M${qx+5} ${F(y-8.4)}h${qw-10}" stroke="${INK.K}" stroke-width=".3" stroke-dasharray=".6 1.4"/>`:'')});
+  I+=`<path d="M${qx+5} ${by+bh-16.4}h${qw-10}" stroke="${INK.K}" stroke-width=".5"/>`+tx(qx+6,by+bh-9.4,'The gunboat was the usurper’s. Some say he was the queen’s son, left on the dock in his',it)+tx(qx+6,by+bh-3.6,'swaddling clothes. So the last tie leads back to the first.',it);
+  S.T+=I;
+  S.hot=[[bx,by,bx+bw,by+bh,X0[0],X0[1],150],[X0[0]-14,X0[1]-14,X0[0]+14,X0[1]+14,bx+bw/2,by+bh/2,260],...rows.map((r,i)=>[qx,by+16+i*17.2,qx+qw,by+33+i*17.2,...[X0,[X0[0]+110,X0[1]+16],X0,X0,GB,DK][i],i===1?320:i===4?420:200])];
+  S.tap=(x,y)=>{const h=S.hot.find(h=>x>h[0]&&x<h[2]&&y>h[1]&&y<h[3]);if(h)view.fly(h[4],h[5],h[6])};
+  const sw=(d,x='')=>`<path d="M0 0h26" ${d}/>${x}`;
+  S.legend=[['The Lines (tram)',sw(`stroke="${INK.K}" stroke-width="4"`,`<path d="M0 0h26" stroke="#fff" stroke-width="1.4" stroke-dasharray=".1 5" stroke-linecap="round"/>`)],['Life Line (railway)',sw(`stroke="${INK.K}" stroke-width="3.6"`,`<path d="M0 0h26" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4.5"/>`)],['Alternative routes',sw(`stroke="${INK.R}" stroke-width="2.8"`)],['Streets; steps',sw(`stroke="${INK.O}" stroke-width="2.2"`,`<path d="M14 -3v6M17 -3v6M20 -3v6M23 -3v6" stroke="${INK.K}" stroke-width=".7"/>`)],
+    ['Lamp post',`<circle cx="13" cy="0" r="3" fill="${INK.R}"/>`],['Lightning rod',`<circle cx="13" cy="0" r="2.2" fill="${INK.K}"/>`],['Flagpole',`<path transform="translate(13 0) scale(1.9)" d="M0 -2.4L.7 -.8L2.3 -.7L1.1 .4L1.5 2L0 1.1L-1.5 2L-1.1 .4L-2.3 -.7L-.7 -.8z" fill="${INK.R}"/>`],['A tie: see table',`<g transform="translate(13 0) scale(.9)"><path d="M-4.4 -5h8.8v5.4q0 3.6 -4.4 5q-4.4 -1.4 -4.4 -5z" fill="${INK.R}" stroke="${INK.K}" stroke-width=".5"/></g>`]];
+  S.stats={streets:streets.length,labels:S.lab,missed:S.miss,lamps:nl,rods:nr,blocks:blocks.length,range:miles};
+  S.panel=()=>'';return S}})();
 
 /* ───────── the ground shared by 26 and 27: one height field across the join ───────── */
 const crestW=y=>62+34*sin(y/190+.6)+15*sin(y/71),crestE=y=>930+34*sin(y/210+1)+16*sin(y/83+2);
@@ -693,7 +956,7 @@ const SURVEYED={
   1:[diomira,'You have seen everything here before, except this evening.'],
   2:[isidora,'The city he dreamed of when he was young, reached when he is old.'],
   3:[dorothea,'Nine quarters you can count, or one morning you can’t get back.'],
-  4:[zaira,'The city is the distances between its corners and what happened there.'],
+  4:[zaira,'The city is the distances between its corners and what happened there.','Redrawn to the new standard'],
   5:[anastasia,'Kites, canals, and every desire waking at the same time.'],
   26:[octavia,'A net strung between two mountains, with the whole city hung beneath it.'],
   27:[ersilia,'Strings mark every relationship until nobody can pass, and the houses move on.'],
@@ -702,7 +965,7 @@ const nos=Object.keys(SURVEYED).map(Number),idOf=n=>cityAt(n).toLowerCase(),byId
 const made={},get=n=>{if(made[n])return made[n];const m=made[n]=SURVEYED[n][0]();m.caption=SURVEYED[n][1];m.index=m.index.filter((e,i,a)=>e.name&&a.findIndex(o=>o.name===e.name)===i);const t=document.createElement('template');t.innerHTML=m.svg().trim();m.el=t.content.firstChild;return m};
 const mount=n=>{const m=get(n);$('#slot'+n).append(m.el);if(!m.up){m.up=1;m.ready?.()}return m};
 $('#count').textContent=nos.length;
-$('#sheets').innerHTML=nos.map(n=>`<article class="card"><div class="slot" id="slot${n}" data-n="${n}"></div><div class="cap"><h2><a href="#${idOf(n)}">${cityAt(n)}</a></h2><span>${kindAt(n)}</span><p>${SURVEYED[n][1]}</p></div></article>`).join('');
+$('#sheets').innerHTML=nos.map(n=>`<article class="card"><div class="slot" id="slot${n}" data-n="${n}"></div><div class="cap"><h2><a href="#${idOf(n)}">${cityAt(n)}</a></h2><span>${kindAt(n)}${SURVEYED[n][2]?' · <b>'+SURVEYED[n][2]+'</b>':''}</span><p>${SURVEYED[n][1]}</p></div></article>`).join('');
 const seen=new IntersectionObserver(l=>l.forEach(e=>{const n=+e.target.dataset.n;if(cur?.no===n)return;e.isIntersecting?mount(n):made[n]?.el.remove()}),{rootMargin:'700px'});
 $('#key').innerHTML=KINDS.map(k=>`<div class="hd">${k}</div>`).join('')+[0,1,2,3,4].map(r=>KINDS.map((_,c)=>{const[n,i]=NAMES[c*5+r];return SURVEYED[i]?`<a href="#${n.toLowerCase()}"><b>${i}</b>${n}</a>`:`<div class="no"><b>${i}</b>${n}</div>`}).join('')).join('');
 
@@ -723,7 +986,7 @@ const view={x:0,y:0,w:1,
   get r(){return stage.clientHeight/stage.clientWidth},
   put(){this.w=cl(this.w,140,this.max());const h=this.w*this.r;this.x=cl(this.x,-44-this.w*.45,1044-this.w*.55);this.y=cl(this.y,-132-h*.45,1244-h*.55);cur&&$('svg',stage).setAttribute('viewBox',`${f(this.x)} ${f(this.y)} ${f(this.w)} ${f(h)}`)},
   max(){return Math.max(1120,1408/this.r)},
-  fit(){this.w=this.max();this.x=500-this.w/2;this.y=556-this.w*this.r/2;this.put()},
+  fit(){this.w=this.max();this.x=500-this.w/2;this.y=556-this.w*this.r/2;if(cur?.bare&&innerWidth<=820)this.y-=($('aside').offsetHeight+10)/2*this.w/stage.clientWidth;this.put()},
   zoom(k,cx=.5,cy=.5){const w=cl(this.w*k,140,this.max()),d=this.w-w;this.x+=d*cx;this.y+=d*this.r*cy;this.w=w;this.put()},
   fly(x,y,w){cancelAnimationFrame(this.a);const s=[this.x+this.w/2,this.y+this.w*this.r/2,this.w],W=Math.max(w,w/this.r*1.05),t0=performance.now();const go=n=>{const t=still?1:cl((n-t0)/650,0,1),e=t*t*(3-2*t);this.w=mix(s[2],W,e);this.x=mix(s[0],x,e)-this.w/2;this.y=mix(s[1],y,e)-this.w*this.r/2;this.put();if(t<1)this.a=requestAnimationFrame(go)};this.a=requestAnimationFrame(go)}};
 const pts=new Map;let moved=0,gap=0;
@@ -737,12 +1000,15 @@ stage.onpointerup=stage.onpointercancel=up;
 stage.addEventListener('wheel',e=>{e.preventDefault();view.zoom(Math.exp(cl(e.deltaY,-120,120)*.0022),...loc(e))},{passive:false});
 $('#zin').onclick=()=>view.zoom(.66);$('#zout').onclick=()=>view.zoom(1.5);$('#zfit').onclick=()=>view.fit();
 const ro=new ResizeObserver(()=>cur&&view.put());ro.observe(stage);
-const spot=e=>{const g=$('svg [data-l=route]',stage);g.querySelector('.spot')?.remove();const x=Math.floor(e.x/100)*100,y=Math.floor(e.y/100)*100;g.insertAdjacentHTML('beforeend',`<path class="spot" d="M${x+3} ${y+3}h94v94h-94z"/>`);view.fly(x+50,y+50,360)};
+const spot=e=>{const g=$('svg [data-l=route]',stage);g.querySelectorAll('.spot').forEach(n=>n.remove());const x=Math.floor(e.x/100)*100,y=Math.floor(e.y/100)*100,b=e.map.bare;g.insertAdjacentHTML('beforeend',`<path class="spot" d="M${x+3} ${y+3}h94v94h-94z"/>`+(b?`<circle class="spot ring" cx="${f(e.x)}" cy="${f(e.y)}" r="11"/>`:''));b?view.fly(e.x,e.y,230):view.fly(x+50,y+50,360)};
 
-const put=()=>{if(!cur)return;const s=$('svg',stage);cur.shut?.();s.setAttribute('viewBox','-44 -132 1088 1376');s.classList.remove('reading');$('.spot',s)?.remove();$('#slot'+cur.no).append(s);cur=null};
+const put=()=>{if(!cur)return;const s=$('svg',stage);cur.shut?.();s.setAttribute('viewBox','-44 -132 1088 1376');s.classList.remove('reading');s.querySelectorAll('.spot').forEach(n=>n.remove());$('#slot'+cur.no).append(s);cur=null};
 const open=m=>{if(cur===m)return;put();if(!m.up)mount(m.no);cur=m;const s=m.el;if(!dlg.open)dlg.showModal();stage.prepend(s);s.classList.add('reading');
-  $('#rtab').textContent='Map '+m.no;const j=n=>!cityAt(n)?'':SURVEYED[n]?`<a href="#${idOf(n)}">Joins ${n}<b>${cityAt(n)}</b></a>`:`<span>Joins ${n}<b>${cityAt(n)}</b>Not yet surveyed</span>`;
-  $('#panel').innerHTML=`<h2 id="rname">${m.name}</h2><p class="cat">${m.kind}</p><p>${m.note}</p>${m.panel()}<h3>On this sheet</h3>${m.index.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(e=>ent(e,1)).join('')}<div class="joins">${j(m.no-1)}${j(m.no+1)}</div>`;
+  $('#rtab').innerHTML='Map '+m.no+`<span class="nm"> ${m.name}</span>`;dlg.classList.toggle('bare',!!m.bare);
+  const j=(n,d='')=>!cityAt(n)?(d?`<span>${d}<b>Edge of the atlas</b></span>`:''):SURVEYED[n]?`<a href="#${idOf(n)}">${d&&d+': '}Joins ${n}<b>${cityAt(n)}</b></a>`:`<span>${d&&d+': '}Joins ${n}<b>${cityAt(n)}</b>Not yet surveyed</span>`,J=m.joins,sorted=m.index.slice().sort((a,b)=>a.name.localeCompare(b.name));
+  $('#panel').innerHTML=`<h2 id="rname">${m.name}</h2><p class="cat">${m.kind}</p>`+(m.bare?`<input class="find" id="zfind" list="zlist" type="search" placeholder="Find a street on this sheet" aria-label="Find a street on this sheet" autocomplete="off"><datalist id="zlist">${sorted.map(e=>`<option value="${e.name}">${e.ref}</option>`).join('')}</datalist><details><summary>About this sheet</summary><p>${m.note}</p><div class="joins">${j(J.n,'North')}${j(J.e,'East')}${j(J.s,'South')}${j(J.w,'West')}</div></details>`
+    :`<p>${m.note}</p>${m.panel()}<h3>On this sheet</h3>${sorted.map(e=>ent(e,1)).join('')}<div class="joins">${j(m.no-1)}${j(m.no+1)}</div>`);
+  if(m.bare)$('#zfind').oninput=e=>{const q=e.target.value.trim().toLowerCase(),h=q&&m.index.find(n=>n.name.toLowerCase()===q);if(h){spot(h);e.target.blur()}};
   $('aside').scrollTop=0;m.wire?.();
   $('#panel').querySelectorAll('.lay input').forEach(b=>b.onchange=()=>{(m.off??=new Set)[b.checked?'delete':'add'](b.dataset.k);const k=b.dataset.k;s.querySelectorAll(`[data-k="${k}"],[data-l="${k}"]`).forEach(g=>g.style.display=b.checked?'':'none')});
   view.fit();m.open?.()};
