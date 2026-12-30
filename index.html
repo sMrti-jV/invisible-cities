@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invisible Cities street directory</title>
-<meta name="claude:search" content="A street directory of cities from Calvino's Invisible Cities, drawn in the manner of the 1966 Melway. Four full map sheets (Esmeralda, Zaira, Octavia, Ersilia) open in a reader you can pan and zoom, each with its own control: routes, measurements, a net that ripples, a timeline of strings. Includes a searchable street index with grid references and a key to all 55 cities. Cream page, vivid blue, yellow, green and red map inks.">
+<meta name="claude:search" content="A street directory of cities from Calvino's Invisible Cities, drawn in the manner of the 1966 Melway. Map sheets, numbered by each city's place in the book and added in instalments, open in a reader you can pan and zoom, each with its own control: lamps at dusk, a ride, routes, a net that ripples, a timeline of strings. Includes a searchable street index with grid references and a key to all 55 cities. Cream page, vivid blue, yellow, green and red map inks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
@@ -46,9 +46,8 @@ header p{max-width:62ch;font-size:17px;color:var(--soft)}
 .key .no{color:#857b66}.key a{background:var(--red);color:#fff}.key a:hover{background:var(--ink)}
 
 .find{display:block;width:min(420px,100%);height:48px;padding:0 14px;border:2px solid var(--ink);background:var(--card);border-radius:0;margin-bottom:22px}
-.idx{columns:4 220px;column-gap:32px}
-.idx h3{font-size:22px;font-weight:800;line-height:1;margin:18px 0 4px;border-bottom:2px solid var(--ink);padding-bottom:4px;break-after:avoid}
-.idx h3:first-child{margin-top:0}
+.abc{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px}.abc button{min-width:40px;height:44px;border:1px solid var(--ink);background:none;font-weight:700;cursor:pointer}.abc button[aria-pressed=true]{background:var(--ink);color:#fff}.abc button:disabled{opacity:.3;cursor:default}.abc button:hover:not(:disabled){background:var(--red);color:#fff}
+.idx{min-height:220px;columns:4 220px;column-gap:32px}
 .ent{display:flex;gap:8px;width:100%;align-items:baseline;border:0;border-bottom:1px dotted #a99c7c;background:none;padding:5px 0;text-align:left;font-size:14px;line-height:1.3;cursor:pointer;break-inside:avoid}
 .ent span{flex:1}.ent b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ent:hover{color:var(--red)}
@@ -81,9 +80,10 @@ aside .hint{font-size:14px;color:var(--soft);margin-bottom:12px}
 .rel{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;width:100%;text-align:left;border:0;border-bottom:1px dotted #a99c7c;background:none;padding:10px 0;cursor:pointer;font-size:15px;line-height:1.35}
 .rel i{font-style:normal;font-weight:700;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px}
 .rel small{display:block;font-size:14px;color:var(--soft)}
+.rel.plain{grid-template-columns:minmax(0,1fr)}
 .rel:hover b,.rel.on b{color:var(--red)}
 input[type=range]{width:100%;height:32px;accent-color:var(--red);margin:0}
-#panel{outline:0}
+#panel{outline:0}.rel+.out{margin-top:14px}
 .out{margin-bottom:10px;font-weight:600;font-size:15px;min-height:46px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .joins{display:flex;gap:10px;margin-top:20px}
@@ -101,13 +101,19 @@ svg text{font-family:Archivo,"Arial Narrow",Arial,sans-serif;user-select:none;-w
 .sub{font-stretch:62%;font-weight:700;fill:#1c63a5;opacity:.82;text-anchor:middle}
 .pl{font-stretch:74%;font-style:italic;font-weight:600;font-size:10.5px;fill:#14120f;text-anchor:middle}
 .pin{font-weight:800;font-size:12px;fill:#fff;text-anchor:middle}
+.lb.wat.gr{fill:#0b3d29;stroke:#6cc59a}
+.dusk,.lamps{opacity:0;pointer-events:none}.dusk{transition:opacity 2s}.eve .dusk{opacity:.92}.lit .lamps{opacity:1}
+.exch,.driver{display:none}.counting .exch,.driving .driver{display:inline}
+.halo,.you{display:none}.halo circle{fill:#d3222a22;stroke:#d3222a;stroke-width:3}
+.kite{transform-box:fill-box;transform-origin:0 100%}.reading .kite{animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
 .cloud{fill:#eef7fa;opacity:.5}
 .reading .cloud{animation:drift 60s linear infinite alternate}
 .reading .cloud:nth-child(2n){animation-duration:84s;animation-direction:alternate-reverse}
 @keyframes drift{from{transform:translate(-70px,20px)}to{transform:translate(90px,-30px)}}
 .spot{fill:none;stroke:#d3222a;stroke-width:5;animation:blink .5s 5 alternate}
 @keyframes blink{from{opacity:.15}}
-@media(prefers-reduced-motion:reduce){.spot,.reading .cloud{animation:none}}
+@media(prefers-reduced-motion:reduce){.spot,.reading .cloud,.reading .kite{animation:none}.dusk{transition:none}}
 @media(max-width:820px){
  header .w{grid-template-columns:minmax(0,1fr);padding-block:26px 20px}
  dialog[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:54dvh minmax(0,1fr)}
@@ -119,20 +125,21 @@ svg text{font-family:Archivo,"Arial Narrow",Arial,sans-serif;user-select:none;-w
 <body>
 <header><div class="w">
   <h1>Invisible<br>Cities</h1>
-  <p>A street directory to the cities Marco Polo described to Kublai Khan in Italo Calvino’s 1972 novel, drawn the way the first Melway drew Melbourne in 1966. Each city is numbered by its place in the book. Four of the fifty-five sheets are surveyed so far. Open one to pan, zoom and look up a street.</p>
+  <p>A street directory to the cities Marco Polo described to Kublai Khan in Italo Calvino’s 1972 novel, drawn the way the first Melway drew Melbourne in 1966. Each city is numbered by its place in the book. <span id="count">Eight</span> of the 55 sheets are surveyed so far. Open one to pan, zoom and look up a street, or go to the <a href="#key-to-maps">key</a> or the <a href="#street-index">street index</a>.</p>
 </div></header>
 
 <main>
   <div class="w sheets" id="sheets"></div>
   <section class="band"><div class="w">
-    <h2>Key to maps</h2>
-    <p class="lead">Calvino wrote eleven kinds of city, five of each. Red squares are surveyed. Maps 26 and 27 adjoin, so Octavia’s eastern mountain continues as Ersilia’s western one.</p>
+    <h2 id="key-to-maps">Key to maps</h2>
+    <p class="lead">Calvino wrote eleven kinds of city, five of each. Red squares are surveyed. Neighbouring numbers adjoin on the ground, so the coast and roads run on from sheet to sheet.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Key to all 55 maps"><div class="key" id="key"></div></div>
   </div></section>
   <section class="band"><div class="w">
-    <h2>Index of streets, canals and strands</h2>
+    <h2 id="street-index">Index of streets, canals and strands</h2>
     <p class="lead">Each entry gives its map, then its grid square. Choose one to find it on the sheet.</p>
     <input class="find" id="find" type="search" placeholder="Search the index" aria-label="Search the index" autocomplete="off">
+    <div class="abc" id="abc" role="group" aria-label="Index letters"></div>
     <div class="idx" id="idx"></div>
   </div></section>
 </main>
@@ -204,7 +211,7 @@ class Sheet{
     return `<svg viewBox="-44 -132 1088 1376" id="svg${this.no}" role="img" aria-label="Map ${this.no}, ${this.name}: ${this.caption}"><defs><clipPath id="clip${this.no}"><path d="M0 0H1000V1200H0z"/></clipPath>${this.defs}</defs>
     <path d="M-44 -132H1044V1244H-44z" fill="${PAPER}"/><path d="M-44 -48H1044V1244H-44z" fill="${BLUE}"/><path d="M0 0H1000V1200H0z" fill="${PAPER}"/>
     <g clip-path="url(#clip${this.no})">${sheets}</g><path d="M0 0H1000V1200H0z" fill="none" stroke="#111" stroke-width="1.5"/>
-    <g fill="#fff" text-anchor="middle" font-size="24" font-weight="800">${b}${pill(-22,this.no-1)}${pill(1022,this.no+1)}</g>
+    <g fill="#fff" text-anchor="middle" font-size="24" font-weight="800">${b}${pill(-22,this.no-1)}${pill(1022,this.no<55&&this.no+1)}</g>
     <path d="M-44 -132H146V-60H-44z" fill="#111"/><text x="51" y="-81" fill="#fff" text-anchor="middle" font-size="42" font-weight="800" style="font-stretch:78%">Map ${this.no}</text>
     <path d="M160 -124H800V-66H160z" fill="#ee7f22"/><text x="480" y="-98" text-anchor="middle" font-size="23" font-weight="800" fill="#111" style="font-stretch:86%">${this.ad[0]}</text><text x="480" y="-76" text-anchor="middle" font-size="15.5" font-weight="600" fill="#111" style="font-stretch:88%">${this.ad[1]}</text>
     <g font-size="13" font-weight="600" fill="#111" style="font-stretch:80%">${this.legend.map((l,i)=>`<path d="M814 ${-115+i*21}h42" ${l[1]}/><text x="864" y="${-110.5+i*21}">${l[0]}</text>`).join('')}</g></svg>`}
@@ -214,7 +221,7 @@ const north=(S,x,y,c='#111')=>S.add('symbols',`<g transform="translate(${x} ${y}
 
 /* ───────── 31 Esmeralda: streets on a lattice, canals on its dual ───────── */
 function esmeralda(){
-  const S=new Sheet({no:31,id:'esmeralda',name:'Esmeralda',kind:'Trading cities 5',caption:'Canals and streets cross everywhere, so there is never only one way.',
+  const S=new Sheet({no:31,id:'esmeralda',name:'Esmeralda',kind:'Trading cities 5',
     ad:['J. GONDOLIER & DAUGHTERS','Boats hired by the crossing. Never the same way twice'],legend:[roads[0],roads[1],['Canals',`stroke="${WEDGE}" stroke-width="7"`]],
     note:'A city of water, where a network of canals and a network of streets span and intersect each other. To go anywhere you choose between land and boat, so the shortest line is a zigzag and nobody need walk the same route twice.'});
   const r=rng(1966),C=14,Rw=16,N=[],h=[],v=[];
@@ -299,7 +306,7 @@ function esmeralda(){
 
 /* ───────── 4 Zaira: a walled harbour town, dimensioned ───────── */
 function zaira(){
-  const S=new Sheet({no:4,id:'zaira',name:'Zaira',kind:'Cities and memory 3',caption:'The city is the distances between its corners and what happened there.',
+  const S=new Sheet({no:4,id:'zaira',name:'Zaira',kind:'Cities and memory 3',
     ad:['ZINC & SON, GUTTERERS','Lampposts, railings and scales supplied to the original measurements'],legend:[roads[0],['Stairs',`stroke="${MINOR}" stroke-width="9" stroke-dasharray="2.4 3.6"`],['Measurements',`stroke="${RED}" stroke-width="2.6"`]],
     note:'You could count the steps in its stairways and the curves of its arcades and still have told nothing. Zaira is made of the relation between the measurements of its space and the events of its past.'});
   const r=rng(77),X=480,Y=455,wob=a=>1+.05*sin(a*3+1)+.035*sin(a*5+2),pt=(a,R)=>[X+cos(a)*R*wob(a)*1.03,Y+sin(a)*R*wob(a)*.98];
@@ -375,7 +382,7 @@ const land=h=>buff[cl(Math.ceil((h-3)/18),0,5)],voidc=h=>h>0?buff[cl(1+Math.floo
 
 /* ───────── 26 Octavia: a web between two crests ───────── */
 function octavia(){
-  const S=new Sheet({no:26,id:'octavia',name:'Octavia',kind:'Thin cities 5',caption:'A net strung between two mountains, with the whole city hung beneath it.',
+  const S=new Sheet({no:26,id:'octavia',name:'Octavia',kind:'Thin cities 5',
     ad:['THE HEMP EXCHANGE','Rope, chain, catwalk and net. No guarantee is offered or expected'],legend:[['Catwalks','stroke="#111" stroke-width="7" /><path d="M814 -115h42" stroke="#fffbe8" stroke-width="3.5" stroke-dasharray="4 2.5"'],['Hempen strands','stroke="#8b7a4a" stroke-width="2.4"'],['Drop',`stroke="#174c86" stroke-width="11"`]],
     note:'Octavia hangs over a precipice, bound to two crests by ropes, chains and catwalks. Nothing rises: everything is slung below the net. Its people live with less uncertainty than most, since they know how long the net will last.'});
   const r=rng(26),hx=497,hy=585,dyn=[];S.dyn=dyn;
@@ -426,7 +433,7 @@ function octavia(){
 
 /* ───────── 27 Ersilia: three sites, strung and abandoned in turn ───────── */
 function ersilia(){
-  const S=new Sheet({no:27,id:'ersilia',name:'Ersilia',kind:'Trading cities 4',caption:'Strings mark every relationship until nobody can pass, and the houses move on.',
+  const S=new Sheet({no:27,id:'ersilia',name:'Ersilia',kind:'Trading cities 4',
     ad:['ERSILIA REMOVALS','Houses dismantled and carried any distance. Strings left standing'],legend:[['Trade','stroke="#111" stroke-width="3"'],['Blood','stroke="#111" stroke-width="5"/><path d="M814 -94h42" stroke="#fff" stroke-width="3"'],['Authority, agency','stroke="#8f8f8f" stroke-width="3"/><path d="M836 -73h20" stroke="#111" stroke-width="3" stroke-dasharray="5 4"']],
     note:'In Ersilia they stretch strings from the corners of the houses to show ties of blood, trade, authority and agency. When the strings are too many to pass, the people take down the houses and build again elsewhere, more intricately and more regularly.'});
   const r=rng(27);
@@ -484,24 +491,234 @@ function ersilia(){
   S.shut=stop;S.ready=()=>S.set(S.time);
   return S}
 
-/* ───────── page ───────── */
-const layerBoxes=S=>S.layers.map(([k,t,s])=>`<label class="lay"><input type="checkbox" id="lay-${S.id}-${k}" data-k="${k}" ${S.off?.has(k)?'':'checked'}>${t}${s}</label>`).join('');
-const maps=[esmeralda(),zaira(),octavia(),ersilia()],byNo=Object.fromEntries(maps.map(m=>[m.no,m])),byId=Object.fromEntries(maps.map(m=>[m.id,m]));
-$('#sheets').innerHTML=maps.map(m=>`<article class="card"><div class="slot" id="slot${m.no}">${m.svg()}</div><div class="cap"><h2><a href="#${m.id}">${m.name}</a></h2><span>${m.kind}</span><p>${m.caption}</p></div></article>`).join('');
-maps.forEach(m=>m.ready?.());
-const KINDS=['Memory','Desire','Signs','Thin cities','Trading cities','Eyes','Names','The dead','The sky','Continuous cities','Hidden cities'];
-const NAMES='Diomira 1,Isidora 2,Zaira 4,Zora 7,Maurilia 11,Dorothea 3,Anastasia 5,Despina 8,Fedora 12,Zobeide 16,Tamara 6,Zirma 9,Zoe 13,Hypatia 17,Olivia 21,Isaura 10,Zenobia 14,Armilla 18,Sophronia 22,Octavia 26,Euphemia 15,Chloe 19,Eutropia 23,Ersilia 27,Esmeralda 31,Valdrada 20,Zemrude 24,Baucis 28,Phyllis 32,Moriana 36,Aglaura 25,Leandra 29,Pyrrha 33,Clarice 37,Irene 41,Melania 30,Adelma 34,Eusapia 38,Argia 42,Laudomia 46,Eudoxia 35,Beersheba 39,Thekla 43,Perinthia 47,Andria 50,Leonia 40,Trude 44,Procopia 48,Cecilia 51,Penthesilea 53,Olinda 45,Raissa 49,Marozia 52,Theodora 54,Berenice 55'.split(',').map(s=>s.split(' '));
-const cityAt=n=>NAMES.find(c=>+c[1]===n)?.[0];
-$('#key').innerHTML=KINDS.map(k=>`<div class="hd">${k}</div>`).join('')+[0,1,2,3,4].map(r=>KINDS.map((_,c)=>{const[n,i]=NAMES[c*5+r];return byNo[i]?`<a href="#${byNo[i].id}"><b>${i}</b>${n}</a>`:`<div class="no"><b>${i}</b>${n}</div>`}).join('')).join('');
+/* ───────── shared drawing tools for further sheets ───────── */
+const SAND='#f7e4ad',WILD='#efe8bf',blob=(x,y,R,k=.12,s=0,n=40)=>[...Array(n+1)].map((_,i)=>{const a=i/n*PI*2,q=R*(1+k*sin(a*2+s)+k*.7*sin(a*3+s*2));return[x+cos(a)*q,y+sin(a)*q]});
+const fill=(S,l,p,c,x='')=>S.add(l,`<path d="${P(p)}z" fill="${c}" ${x}/>`);
+const waters=(S,list,fl=WATER,ed=WEDGE)=>{for(const[p,w]of list)S.line('water',p,ed,w+2.6);for(const[p,w]of list)S.line('water',p,fl,w)};
+const bridge=(S,x,y,a,w,o=5.5)=>{const c=cos(a),s=sin(a),z=w/2+2;for(const k of[-1,1])S.line('over',P([[-z-3,k*(o+3)],[-z,k*o],[z,k*o],[z+3,k*(o+3)]].map(([u,v])=>[x+u*c-v*s,y+u*s+v*c])),'#111',1.5)};
+const coastline=(S,c,close)=>{const d=P(c)+close+'z';S.defs+=`<clipPath id="sea${S.no}"><path d="${d}"/></clipPath>`;S.add('ground',`<g clip-path="url(#sea${S.no})" fill="none" stroke-linejoin="round"><path d="${d}" fill="#7cc7e2"/><path d="${P(c)}" stroke="#9ad6ea" stroke-width="150"/><path d="${P(c)}" stroke="#b5e2ef" stroke-width="92"/><path d="${P(c)}" stroke="#d3eef4" stroke-width="42"/></g>`);S.line('ground',c,WEDGE,2.4)};
+const fit=(S,p,names,size=10,o={})=>{const L=len(p),k=names.findIndex(n=>n.length*size*.53+4<L);if(k>=0&&S.label(p,names[k],{size,...o})){names.splice(k,1);return true}};
+const dist=(p,x,y)=>{let m=1e9;for(let i=1;i<p.length;i++){const[a,b]=p[i-1],[c,d]=p[i],l=(c-a)**2+(d-b)**2||1,t=cl(((x-a)*(c-a)+(y-b)*(d-b))/l,0,1);m=Math.min(m,hyp(x-a-t*(c-a),y-b-t*(d-b)))}return m};
+const smooth=t=>{t=cl(t,0,1);return t*t*(3-2*t)};
+/* a warped town grid; returns its blocks and street runs */
+const town=(S,{c:[X,Y],rot=0,s=66,n=7,m=n,jit=10,drop=.1,inside,kind=()=>'minor',big={},names,r})=>{
+  const N={},key=(i,j)=>i+','+j,cs=cos(rot),sn=sin(rot),runs=[];
+  for(let i=-m;i<=m;i++)for(let j=-n;j<=n;j++){const u=j*s+(r()-.5)*jit+9*sin(i*.8),w=i*s+(r()-.5)*jit+9*sin(j*.7+1),p=[X+u*cs-w*sn,Y+u*sn+w*cs];if(inside(...p))N[key(i,j)]=p}
+  const go=(id,k,cells)=>{let run=[];const end=()=>{if(run.length>1)runs.push({id,k,p:run});run=[]};for(const q of cells){const p=N[q];if(!p){end();continue}if(run.length&&k==='minor'&&r()<drop)end();run.push(p)}end()};
+  for(let i=-m;i<=m;i++)go('h'+i,kind('h'+i),[...Array(2*n+1)].map((_,j)=>key(i,j-n)));for(let j=-n;j<=n;j++)go('v'+j,kind('v'+j),[...Array(2*m+1)].map((_,i)=>key(i-m,j)));
+  runs.sort((a,b)=>(a.k==='minor')-(b.k==='minor')||len(b.p)-len(a.p));const seen={};
+  for(const q of runs){S.road(q.k,q.p,!seen[q.id]&&big[q.id]);if(big[q.id])seen[q.id]=1;else fit(S,q.p,names)}
+  const cells=[];for(let i=-m;i<m;i++)for(let j=-n;j<n;j++){const q=[[i,j],[i,j+1],[i+1,j+1],[i+1,j]].map(k=>N[key(...k)]);if(q.every(Boolean))cells.push({q,c:[0,1].map(k=>q.reduce((a,b)=>a+b[k],0)/4)})}
+  return{cells,runs,nodes:Object.values(N)}};
+const shrink=(q,c,k)=>q.map(p=>[mix(p[0],c[0],k),mix(p[1],c[1],k)]);
+const opts=(list,cls='')=>list.map(([k,t,s])=>`<button class="rel plain" data-o="${k}"><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></button>`).join('');
+const onOpt=f=>document.querySelectorAll('#panel [data-o]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#panel [data-o]').forEach(x=>x.classList.toggle('on',x===b));f(b.dataset.o)});
+const tufts=(r,n,ok,col='#7d8a3a')=>{let d='';for(let i=0;i<n;i++){const x=r()*1000,y=r()*1200;if(ok(x,y))d+=`M${f(x-4)} ${f(y)}l-2 -5M${f(x)} ${f(y)}v-7M${f(x+4)} ${f(y)}l2 -5`}return`<path class="ln" d="${d}" stroke="${col}" stroke-width="1.2"/>`};
 
-/* index */
-const entries=maps.flatMap(m=>m.index).filter((e,i,a)=>a.findIndex(o=>o.name===e.name&&o.map===e.map)===i).sort((a,b)=>a.name.localeCompare(b.name));
-const ent=(e,own)=>`<button class="ent" data-e="${entries.indexOf(e)}"><span>${e.name}</span><b>${own?'':e.map.no+' '}${e.ref}</b></button>`;
-const drawIdx=q=>{const l=entries.filter(e=>(e.name+' '+e.map.name).toLowerCase().includes(q));let last='';$('#idx').innerHTML=l.map(e=>{const c=e.name[0].toUpperCase();return(c!==last?`<h3>${last=c}</h3>`:'')+ent(e)}).join('')||'<p>No street by that name on the four sheets.</p>'};
-drawIdx('');$('#find').oninput=e=>drawIdx(e.target.value.trim().toLowerCase());
+/* ───────── 1 Diomira: sixty domes, and one evening ───────── */
+function diomira(){
+  const S=new Sheet({no:1,id:'diomira',name:'Diomira',kind:'Cities and memory 1',
+    ad:['THE LAMPLIGHTERS’ UNION','Every coloured lamp in the district, lit at the same moment'],legend:[['Lead paving','stroke="#4e545c" stroke-width="8"/><path d="M814 -115h42" stroke="#b4bac1" stroke-width="5"'],roads[1],roads[2]],
+    note:'Sixty silver domes, bronze statues of every god, streets paved with lead, a crystal theatre and a golden cock that crows from its tower. Travellers know all of these from other cities. What belongs to Diomira is a certain evening in September.'});
+  const r=rng(601),T=[505,470],inside=(x,y)=>{const a=Math.atan2(y-515,x-510);return hyp((x-510)/(442+16*sin(a*3)),(y-515)/(440+16*sin(a*4+1)))<1};
+  const creek=curve([[-40,1125],[150,1085],[330,1120],[560,1060],[760,1005],[900,965],[1040,940]],8);waters(S,[[creek,15]]);S.label(creek,'Third Day Creek',{size:10.5,cls:'wat',gap:-3.8,sp:1});
+  fill(S,'area',curve([[-20,-20],[190,-20],[150,90],[60,170],[-20,190],[-20,-20]],6),GREEN);fill(S,'area',curve([[840,-20],[1020,-20],[1020,210],[940,170],[880,80],[840,-20]],6),GREEN);S.place(66,70,'Travellers’|Rest');S.place(950,80,'Lead|Hills');
+  const av=[[[-40,628],[60,618],[200,560],[360,505],T],[T,[660,520],[800,585],[900,610],[1040,622]],[T,[500,330],[480,150],[470,-40]],[T,[560,640],[610,800],[640,930],[650,1030],[690,1240]]].map(p=>curve(p,8));
+  const lead=p=>{S.line('major',p,'#4e545c',10);S.line('major',p,'#b4bac1',6.6)};av.forEach(lead);
+  const an=['Three Days Rd','Eastern Travellers Rd','Golden Cock Av','Seventh God Av'];av.forEach((p,i)=>S.label(p,an[i],{size:13,cls:'maj',gap:7,tries:[.6,.4,.3,.7]}));
+  bridge(S,653,1040,1.4,17,8);
+  S.block(...T,56,56);
+  const names=['Leaden St','Bronze St','Silver St','Every God St','September St','Shorter Days St','Food Stall La','Lamp La','Doorway St','Terrace St','Familiar St','Once Before St','Identical St','Envy St','That Time St','Happy St','Dusk St','Crystal St','Encore St','Foyer La','Cockcrow St','Tower St','First Light St','Zeus St','Isis St','Odin St','Hermes La','Demeter St','Minor God La','Dome St','Cupola St','Lantern St','Drum La','Finial La','Pewter La','Paprika La','Skewer La','Chestnut La','Broth La','Ladle La','Wick La','Ooh La','Balustrade St','Recollect St','Other City St','Seen It St','Déjà St'];
+  const big={h3:'All The Lamps Rd','v-3':'Statue Pde'},t=town(S,{c:[510,515],rot:-.16,s:63,n:8,jit:13,drop:.05,inside,kind:k=>big[k]?'alt':'minor',big,names,r});
+  /* landmarks, then exactly sixty domes */
+  const free=t.cells.filter(b=>av.every(p=>dist(p,...b.c)>27));const take=(x,y)=>{let k=0,m=1e9;free.forEach((b,i)=>{const d=hyp(b.c[0]-x,b.c[1]-y);if(d<m){m=d;k=i}});return free.splice(k,1)[0]};
+  const spot=(x,y,n,c)=>{const b=take(x,y);fill(S,'area',shrink(b.q,b.c,.07),c);if(n)S.place(f(b.c[0]),f(b.c[1]),n);return b.c};
+  const th=take(330,330).c;S.add('symbols',`<g transform="translate(${th.map(f)})" stroke="#1c6cb4" stroke-width="1.4" stroke-linejoin="round"><path d="M0 -27L24 -12L24 13L0 27L-24 13L-24 -12z" fill="#d8f1fa"/><path d="M0 -27L0 0L24 13M0 0L-24 13M-24 -12L0 0L24 -12M0 0V27" fill="none"/></g>`);S.place(f(th[0]),f(th[1]+40),'Crystal Theatre');
+  const ter=spot(720,370,'The|Terrace',YEL);spot(250,640,'Covered|Market',YEL);spot(780,720,'Foundry of|the Gods',YEL);spot(430,760,'Lead|Works',YEL);spot(620,250,'Stallholders’|Hall',YEL);spot(330,480,'',GREEN);spot(690,620,'Evening|Gardens',GREEN);spot(520,880,'',GREEN);spot(230,430,'September|Park',GREEN);
+  for(let i=free.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[free[i],free[k]]=[free[k],free[i]]}
+  const spots=free.map(b=>[...b.c,17+r()*6]);while(spots.length<60){const b=free[spots.length%free.length];spots.push([b.q[0][0]+14,b.q[0][1]+14,7])}
+  let dm='';spots.slice(0,60).forEach(([x,y,R])=>{dm+=`<g transform="translate(${f(x)} ${f(y)}) scale(${f(R/20)})"><circle r="20" fill="#cfd5db"/><path d="M-20 0A20 20 0 0 0 20 0A20 20 0 0 1 -20 0M14 14A20 20 0 0 0 14 -14A16 20 0 0 1 14 14" fill="#8b949e"/><path d="M0 -20V20M-14 -14L14 14M14 -14L-14 14M-20 0H20" stroke="#8b949e" stroke-width="1"/><circle r="20" fill="none" stroke="#111" stroke-width="1.6"/><circle r="4.4" fill="#f4f6f8" stroke="#111" stroke-width="1.2"/></g>`});S.add('area',`<g data-k="domes">${dm}</g>`);
+  let st='',c=0;for(const[x,y]of t.nodes)if(r()<.24&&c<30&&hyp(x-T[0],y-T[1])>50){c++;st+=`<path transform="translate(${f(x)} ${f(y)})" d="M-5 3H5V7H-5zM-3 3L-2 -5L-6 -8L-1 -7A2.6 2.6 0 1 1 1 -7L5 -4L2 -4L3 3z"/>`}S.add('over',`<g data-k="gods" fill="#a8641f" stroke="#111" stroke-width=".9">${st}</g>`);
+  S.add('symbols',`<g transform="translate(${T})"><circle r="25" fill="${PAPER}" stroke="#111" stroke-width="2"/><path d="M-9 17L-6 -4H6L9 17z" fill="#b4bac1" stroke="#111" stroke-width="1.5"/><path d="M-9 -8Q-14 -18 -6 -17Q-3 -11 2 -13L4 -20L9 -17L7 -14Q8 -5 0 -5Q-6 -4 -9 -8z" fill="#f3b61a" stroke="#111" stroke-width="1.2"/></g>`);S.index.push({name:'Golden Cock Tower',x:T[0],y:T[1],ref:ref(...T),map:S});
+  /* stalls stand on the lead streets and two market roads; their lamps wait in the dark */
+  const stall=[];for(const p of[...av.map(q=>q.filter(z=>inside(...z))),...t.runs.filter(q=>q.k==='alt'||r()<.3).map(q=>q.p)]){const L=len(p);for(let d=16;d<L-8;d+=19)for(const g of[-1,1]){if(r()<.25)continue;const a=at(p,d),b=at(p,d+2),l=hyp(b[0]-a[0],b[1]-a[1])||1;stall.push([a[0]-(b[1]-a[1])/l*10*g,a[1]+(b[0]-a[0])/l*10*g])}}
+  S.add('over',`<path d="${stall.map(([x,y])=>`M${f(x-2.6)} ${f(y-2.6)}h5.2v5.2h-5.2z`).join('')}" fill="#ee9a3a" stroke="#111" stroke-width=".7"/>`);
+  const cols=['#ff4b3e','#ffd53d','#54e08a','#5cc8ff','#ff9b2f'],dots=cols.map(()=>['','']);stall.forEach(([x,y],i)=>{const q=dots[i*7%5];q[0]+=`M${f(x-3.4)} ${f(y)}a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0`;q[1]+=`M${f(x-10)} ${f(y)}a10 10 0 1 0 20 0a10 10 0 1 0 -20 0`});
+  S.suburb(330,250,'Sixty Domes',34,-9);S.suburb(480,675,'Diomira',58);S.suburb(815,850,'Lead Side',28);S.suburb(170,860,'Three Days East',28);
+  for(const[p,n]of[[[[120,-20],[260,60],[300,140]],'Shortening Rd'],[[[1040,300],[930,320],[880,380]],'Chicken Run'],[[[-20,860],[120,840],[230,800]],'Hay La'],[[[230,1220],[260,1110],[250,900],[230,800]],'Autumn Rd'],[[[1040,830],[900,800],[830,760]],'Lead Cart Rd'],[[[-20,350],[80,370],[130,430]],'Threshing La'],[[[650,1030],[820,1100],[1040,1090]],'Second Day Rd']])S.road('minor',curve(p,6),n);
+  north(S,60,1165);
+  S.add('route',`<g class="dusk"><path d="M0 0H1000V1200H0z" fill="#5a6ab8" style="mix-blend-mode:multiply"/></g><g class="lamps">${dots.map((q,i)=>`<path d="${q[1]}" fill="${cols[i]}" opacity=".3"/><path d="${q[0]}" fill="${cols[i]}" stroke="#fff" stroke-width=".8"/>`).join('')}<g transform="translate(${f(ter[0])} ${f(ter[1]-34)})"><path d="M-30 -36H30V-8H7L0 6L-5 -8H-30z" fill="#fffdf4" stroke="#111" stroke-width="2"/><text y="-15" text-anchor="middle" font-size="22" font-weight="800" fill="#111">ooh!</text></g></g>`);
+  S.layers=[['domes','The sixty silver domes',''],['gods','Bronze statues of the gods','']];let tm=[];
+  S.panel=()=>`<h3>Arrive on a September evening</h3><p class="hint">The days are growing shorter. Wait for it.</p><p class="out" id="dout">It is still daylight.</p><button class="btn hot" id="dusk">Wait for evening</button><h3>What you have seen elsewhere</h3>`+layerBoxes(S);
+  S.wire=()=>{const s=$('#svg1');$('#dusk').onclick=()=>{tm.forEach(clearTimeout);const on=!s.classList.contains('eve');s.classList.toggle('eve',on);s.classList.remove('lit');$('#dusk').textContent=on?'Go back to daylight':'Wait for evening';$('#dout').textContent=on?'The light is going.':'It is still daylight.';if(on)tm=[setTimeout(()=>{s.classList.add('lit');$('#dout')&&($('#dout').textContent=`${stall.length} lamps, lit all at once, and from a terrace a woman’s voice cries ooh! You envy whoever believes they have lived this evening before, and were happy that time.`)},still?0:2100)]}};
+  S.shut=()=>{tm.forEach(clearTimeout);$('#svg1').classList.remove('eve','lit')};
+  return S}
+
+/* ───────── 2 Isidora: a shell in the wilds, reached too late ───────── */
+function isidora(){
+  const S=new Sheet({no:2,id:'isidora',name:'Isidora',kind:'Cities and memory 2',
+    ad:['PERFECT TELESCOPES & VIOLINS','Made to order. Allow several decades for delivery'],legend:[['Great Spiral','stroke="#111" stroke-width="5"'],['Second spiral',`stroke="${RED}" stroke-width="4"`],['Track','stroke="#7a4a1c" stroke-width="3" stroke-dasharray="8 4"']],
+    note:'Ride long enough through wild country and you begin to want a city. Isidora has the spiral stairs crusted with shells, the telescopes, the violins and the cockfights you were imagining. The city of your dreams had you in it as a young man.'});
+  const r=rng(202),X=540,Y=640,b=.1054,TH=PI*6,R=t=>48*Math.exp(b*t),pt=(t,k=1)=>{const a=-.25-t;return[X+cos(a)*R(t)*k,Y+sin(a)*R(t)*k]},sp=(a,z,k=1)=>{const p=[];for(let t=a;t<z;t+=.09)p.push(pt(t,k));p.push(pt(z,k));return p};
+  /* wild country between Diomira's fields and Dorothea's desert */
+  fill(S,'ground',curve([[34,-20],[18,120],[44,300],[12,480],[40,700],[14,900],[46,1080],[20,1220]],6).concat([[1020,1220],[1020,-20]]),WILD);fill(S,'ground',curve([[960,-20],[915,120],[965,300],[930,480],[975,700],[925,900],[960,1060],[900,1220]],6).concat([[1020,1220],[1020,-20]]),SAND);
+  const shell=sp(TH-PI*2,TH,1.07);
+  for(const[x,y,q,s]of[[200,215,95,1],[640,150,90,2.4],[855,1060,120,.4],[120,760,85,3.3],[420,1105,85,5]])for(let k=1;k<6;k++)S.line('relief',curve(blob(x,y,q*k/5,.16,s,14),4),'#9a5a1c',1,'opacity=".7"');
+  const clear=(x,y)=>hyp(x-X,y-Y)>375;S.add('relief',tufts(r,620,(x,y)=>clear(x,y)&&x>45&&x<925));
+  fill(S,'ground',shell,PAPER);
+  const creek=curve([[-40,953],[90,940],[165,1030],[200,1130],[190,1240]],8);S.line('under',creek,WEDGE,17.6);S.line('under',creek,WATER,15);
+  const tk=curve([[-40,618],[50,624],[130,560],[70,450],[150,340],[60,220],[150,90],[300,120],[285,235],[430,210],[520,90],[700,70],[800,180],[920,140],[945,300],[895,380],[950,460],[912,510],pt(TH)],9);
+  S.line('under',tk,'#7a4a1c',3,'stroke-dasharray="9 5"');S.line('under',curve([[950,460],[985,476],[1040,482]],6),'#7a4a1c',3,'stroke-dasharray="9 5"');
+  for(const[p,n]of[[tk.slice(36,56),'Desire Track'],[tk.slice(95,122),'A Long Time Track'],[tk.slice(4,14),''],[tk.slice(68,86),'Wild Regions Tk']])n&&S.label(p,n,{size:11,cls:'maj',gap:6,layer:'names'});
+  S.place(200,215,'Mount|Longing',{layer:'names'});S.place(855,1060,'The Hesitations',{layer:'names'});S.place(640,152,'Wanting Hill',{layer:'names'});S.place(120,762,'Bareback|Knoll',{layer:'names'});S.place(420,1108,'Cockspur Hill',{layer:'names'});
+  /* the shell */
+  const ribs=[];let t=PI*2+.2;while(t<TH-.05){ribs.push(t);t+=cl(47/R(t),.13,.6)}
+  const wedge=(a,z)=>{const p=[];for(let u=a;u<=z+1e-6;u+=(z-a)/6)p.push(pt(u));for(let u=z;u>=a-1e-6;u-=(z-a)/6)p.push(pt(u-PI*2));return p};
+  const jobs={3:['',GREEN],8:['Violin|Works',YEL],13:['Third|Woman|Corner',GREEN],19:['The|Cockpit',YEL],24:['Telescope|Works',YEL],29:['Shell|Gardens',GREEN],34:['Bettors’|Hospital',YEL],38:['Varnish|Yard',YEL],42:['Lens|Hill',GREEN]};
+  let glyph='';const coil=(x,y,s)=>{let d='';for(let q=0;q<=15;q+=.6)d+=(q?'L':'M')+f(x+cos(q)*q*s/15)+' '+f(y+sin(q)*q*s/15);return d};
+  ribs.forEach((a,i)=>{const z=ribs[i+1]??TH;if(i<ribs.length){const c=pt((a+z)/2-PI*2,Math.exp(b*PI)),j=jobs[i];if(j){fill(S,'area',wedge(a+.012,z-.012),j[1]);j[0]&&S.place(f(c[0]),f(c[1]-4),j[0])}else if(z<=TH&&i%2)for(const h of[.22,.76]){const m=(a+z)/2,o=pt(m-PI*2,Math.exp(b*PI*2*h));if(S.busy.some(q=>hyp(q[0]-o[0],q[1]-o[1])<13))continue;glyph+=coil(o[0],o[1],5.4)}}});
+  S.line('symbols',glyph,'#b2562a',1.1);
+  S.line('over',shell,'#111',7);S.line('over',shell,'#fbe0c0',3.4);
+  const names=['Seashell St','Newel St','Handrail La','Eyepiece St','Focus La','Bridge And Bow St','Catgut La','Rosin La','Scroll St','First Woman St','Second Woman St','Hesitation St','Always A Third St','Bettors La','Brawl St','Feather La','Whelk St','Nautilus St','Cowrie La','Limpet La','Winkle La','Riser St','Tread St','Landing St','Young Mans Way','Row Of Old Men St','Watching St','Passing By St','Memory St','Desire St','Saddle La','Stirrup La','Dream St','One Difference St','Old Age Rd'];
+  const main=sp(0,TH);S.road('major',main);S.road('alt',sp(PI*.5,TH-PI*2,Math.exp(b*PI)));
+  for(const[a,z,n]of[[TH-1.9,TH-.3,'Great Spiral'],[TH-4.6,TH-3.4,'Great Spiral'],[TH-8,TH-6.6,'Encrusted Pde'],[TH-10.6,TH-9,'Encrusted Pde']])S.label(sp(a,z),n,{size:13,cls:'maj',gap:5});S.label(sp(TH-PI*2-1.8,TH-PI*2-.3,Math.exp(b*PI)),'Fiddlers Turn',{size:12,cls:'maj',gap:4});S.label(sp(TH-PI*2-4.8,TH-PI*2-3.2,Math.exp(b*PI)),'Glass Turn',{size:12,cls:'maj',gap:4});
+  ribs.map(a=>{const p=[];for(let u=0;u<=1.001;u+=.125){const q=pt(a-PI*2*(1-u)-0,1),A=-.25-a+.10*sin(u*PI),rr=mix(R(a-PI*2),R(a),u);p.push([X+cos(A)*rr,Y+sin(A)*rr])}S.road('minor',p);return p}).sort((a,c)=>len(c)-len(a)).forEach(p=>fit(S,p,names,9.5));
+  fill(S,'area',blob(X,Y,43,.03),YEL);S.add('symbols',`<path d="M${X-34} ${Y+13}h48" stroke="#111" stroke-width="5"/><g fill="#111">${[...Array(7)].map((_,i)=>`<circle cx="${X-31+i*6.4}" cy="${Y+6}" r="2.3"/>`).join('')}</g>`);S.place(X-2,Y-16,'Old Men’s|Wall');
+  ;S.add('labels',`<text class="sub" x="${X-8}" y="838" font-size="52">ISIDORA</text>`);
+  S.suburb(330,365,'Wild Regions',30,-24);S.suburb(970,1000,'Desert',26,-90);north(S,70,1165);
+  S.add('strings',`<path class="ln dream" d="${P(shell)}${P(main)}${ribs.map(a=>P([pt(a-PI*2),pt(a)])).join('')}" stroke="#2b6fd0" stroke-width="1.8" stroke-dasharray="3 6"/>`);
+  S.add('route',`<path class="ln trail" stroke="${RED}" stroke-width="2.6"/><g class="rider"><circle r="15" fill="${RED}" stroke="#fff" stroke-width="3"/><text class="pin" y="5.5" style="font-size:16px"></text></g>`);
+  const ride=[...tk,...main.slice().reverse(),[X+27,Y+6]],LL=len(ride),part=len(tk)/LL;S.time=100;
+  S.set=v=>{S.time=v;const s=$('#svg2')||S.el,d=LL*v/100,p=[ride[0]];let g=0;for(let i=1;i<ride.length;i++){const l=hyp(ride[i][0]-ride[i-1][0],ride[i][1]-ride[i-1][1]);if(g+l>d)break;g+=l;p.push(ride[i])}const e=at(ride,d);p.push(e);$('.trail',s).setAttribute('d',P(p));$('.rider',s).setAttribute('transform',`translate(${f(cl(e[0],20,980))} ${f(e[1]-(v>=100?0:0))})`);
+    const age=Math.round(19+v*.54);$('.rider text',s).textContent=age;const real=smooth((v/100-part*.62)/(part*.36));for(const k of['area','minor','alt','major','over','symbols','labels'])$(`[data-l=${k}]`,s).style.opacity=mix(.0,1,real);$('.dream',s).style.opacity=1-real;
+    const o=$('#iout');if(o)o.textContent=v>=100?`He is ${age}. In the square is a wall where the old men sit and watch the young go by, and he is sitting in a row with them. Desires are already memories.`:v/100>part?`He is ${age}. It is exactly the city he wanted, with one difference.`:real>0?`He is ${age}. Something is showing on the plain.`:`He is ${age}. He has been riding a long time, and he feels the desire for a city.`;const q=$('#ride');if(q)q.value=v};
+  let raf;const stop=()=>{cancelAnimationFrame(raf);raf=0;const q=$('#go');if(q)q.textContent='Set out again'};
+  S.panel=()=>`<h3>The ride</h3><p class="hint">Drag to ride. The number is the rider’s age. The dashed blue city is the one he is dreaming of.</p><input type="range" id="ride" min="0" max="100" step=".25" aria-label="Progress of the ride"><p class="out" id="iout"></p><button class="btn hot" id="go">Set out again</button>`;
+  S.wire=()=>{S.set(S.time);$('#ride').oninput=e=>{stop();S.set(+e.target.value)};$('#go').onclick=()=>{if(raf)return stop();$('#go').textContent='Rest';let last,v=S.time>=100?0:S.time;const go=n=>{v+=Math.min(60,n-(last??n))/1000*7;last=n;S.set(Math.min(100,v));if(v<100)raf=requestAnimationFrame(go);else stop()};raf=requestAnimationFrame(go)}};
+  S.ready=()=>S.set(S.time);S.shut=()=>{stop();S.set(100)};
+  return S}
+
+/* ───────── 3 Dorothea: nine quarters, counted; or one morning ───────── */
+function dorothea(){
+  const S=new Sheet({no:3,id:'dorothea',name:'Dorothea',kind:'Cities and desire 1',
+    ad:['BERGAMOT, ROE & ASTROLABES','Families of every quarter wish to meet families of any other'],legend:[['Walls','stroke="#111" stroke-width="7"/><path d="M814 -115h42" stroke="#fff" stroke-width="2.6" stroke-dasharray="4 4"'],['Green canals','stroke="#1f7a55" stroke-width="8"/><path d="M814 -94h42" stroke="#6cc59a" stroke-width="5"'],['Caravan routes','stroke="#7a4a1c" stroke-width="3" stroke-dasharray="8 4"']],
+    note:'There are two ways to describe Dorothea. You can count its towers, gates, canals, houses and chimneys and work out the rest from who marries whom. Or you can speak like the camel driver, who came here once, one morning, when he was very young.'});
+  const r=rng(303),X=480,Y=520,G='#6cc59a',GE='#1f7a55';
+  fill(S,'ground',[[-20,-20],...curve([[800,-20],[850,90],[880,220],[930,330],[905,470],[935,620],[905,780],[880,900],[800,1000],[760,1100],[740,1220]],7),[-20,1220]],SAND);
+  coastline(S,curve([[1060,985],[1000,1000],[935,1030],[880,1090],[855,1160],[860,1260]],8),'L1060 1260');
+  let dn='';for(let i=0;i<230;i++){const x=r()*930,y=r()*1190,s=12+r()*18;if(Math.abs(x-X)<390&&Math.abs(y-Y)<390||x>740&&y>860)continue;dn+=`M${f(x-s)} ${f(y+s*.25)}Q${f(x-s*.1)} ${f(y-s*.62)} ${f(x+s)} ${f(y+s*.1)}Q${f(x+s*.1)} ${f(y-s*.12)} ${f(x-s*.2)} ${f(y+s*.42)}`}S.line('relief',dn,'#c98f3a',1.1,'opacity=".8"');
+  fill(S,'area',curve([[1020,-20],[870,-20],[905,110],[930,240],[1020,306]],6),GREEN);S.place(962,90,'Procession|Fields');
+  const H=330,box=h=>[[X-h,Y-h],[X+h,Y-h],[X+h,Y+h],[X-h,Y+h],[X-h,Y-h]];
+  fill(S,'area',box(H),PAPER);S.block(X,Y,84,70);
+  const moat=box(H+20),can=[-110,110].flatMap(k=>[[[X+k,Y-H-20],[X+k,Y+H+20]],[[X-H-20,Y+k],[X+H+20,Y+k]]]);waters(S,[[moat,24],...can.map(p=>[p,13])],G,GE);
+  ['Spring Moat','Bergamot Canal','Roe Canal','Astrolabe Canal','Amethyst Canal'].forEach((n,i)=>S.label(i?can[i-1]:moat.slice(0,2),n,{size:i?9.5:13,cls:'wat gr',gap:i?-3.4:-4.6,sp:1,tries:i?[.17,.83,.5]:[.72]}));
+  /* nine quarters, three hundred houses and seven hundred chimneys each */
+  const Q=[-219,0,219],half=97,lane=9,seg=(n)=>{const w=(half*2-lane*3)/4;return n.flatMap((k,s)=>[...Array(k)].map((_,i)=>-half+s*(w+lane)+(i+.5)*w/k))},ln=[1,2,3].map(s=>-half+s*((half*2-lane*3)/4+lane)-lane/2);
+  let ho='',ch='',nh=0,nc=0;for(const qy of Q)for(const qx of Q){const mid=!qx&&!qy;let c=[];const xs=seg(mid?[5,6,6,5]:[5,5,5,5]),ys=seg(mid?[4,4,4,4]:[4,4,4,3]);for(const y of ys)for(const x of xs)c.push([x,y]);if(mid)c=c.sort((a,b)=>Math.max(Math.abs(a[0])/1.2,Math.abs(a[1]))-Math.max(Math.abs(b[0])/1.2,Math.abs(b[1]))).slice(52);
+    c.forEach(([x,y],i)=>{nh++;const w=3+(i*7%3)*.35,h=3.4+(i*5%4)*.3,a=X+qx+x,b=Y+qy+y;ho+=`M${f(a-w)} ${f(b-h)}h${f(w*2)}v${f(h*2)}h${f(-w*2)}z`;const k=i%3?2:3;for(let u=0;u<k;u++){nc++;ch+=`M${f(a-1.7+u*1.7)} ${f(b-1.4+(u%2)*2.4)}h.1`}})}
+  S.counts=[nh,nc];S.add('area',`<g class="houses"><path d="${ho}" fill="${YEL}" stroke="#8a5a12" stroke-width=".5"/><path class="ln" d="${ch}" stroke="${RED}" stroke-width=".95"/></g>`);
+  const gates=[['v',-219,-1],['v',219,-1],['h',0,1],['h',219,1],['v',-219,1],['v',0,1],['h',0,-1]],nm={v0:['Chimney St','Bridegrooms Rd','Dowry St','Cousins St','Trumpet Rd','Fine Teeth St','Looking St','Brides Rd','Monopoly St'],h0:['Ledger St','Exchange Rd','Caviar St','Hurry St','Market Rd','Banner St','Wheel St','Goods Rd','Sextant St']};let ci=0;
+  for(const d of['v','h']){ci=0;for(const q of Q)for(let k=0;k<3;k++){const o=q+ln[k],main=k===1,p=d==='v'?[[X+o,Y-H],[X+o,Y+H]]:[[X-H,Y+o],[X+H,Y+o]];S.road(main?'alt':'minor',p);S.label(p,nm[d+'0'][ci],{size:main?10:8.5,cls:main?'maj':'',gap:main?3:2.4,tries:[[.18,.8,.32],[.5,.17,.84],[.83,.5,.2]][(ci+(d==='h'))%3]});ci++;for(const c of[-110,110])d==='v'?bridge(S,X+o,Y+c,PI/2,13,main?5:3.6):bridge(S,X+c,Y+o,0,13,main?5:3.6)}}
+  const wall=box(H);S.line('over',wall,'#111',10);S.line('over',wall,'#fff',3.4,'stroke-dasharray="6 6" stroke-linecap="butt"');
+  let gt='';gates.forEach(([d,q,s])=>{const o=q+ln[1],[x,y]=d==='v'?[X+o,Y+s*H]:[X+s*H,Y+o],a=d==='v'?(s>0?90:-90):(s>0?0:180);gt+=`<g transform="translate(${f(x)} ${f(y)}) rotate(${a})"><path d="M-8 -12H8V12H-8z" fill="${PAPER}" stroke="#111" stroke-width="2"/><path d="M8 -7H36V7H8z" fill="#c98f3a" stroke="#111" stroke-width="1.5"/><path d="M14 -7V7M20 -7V7M26 -7V7M32 -7V7" stroke="#111"/></g>`});
+  for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])gt+=`<g transform="translate(${X+a*H} ${Y+b*H})"><circle r="21" fill="#dfe4e8" stroke="#111" stroke-width="2.2"/><circle r="12" fill="#aeb7bf" stroke="#111" stroke-width="1.4"/><path d="M-15 -9A18 18 0 0 1 0 -18" stroke="#fff" stroke-width="3.5" fill="none"/><circle r="3.4" fill="#111"/></g>`;S.add('symbols',gt);
+  ['First Gate','Second Gate','Third Gate','Fourth Gate','Fifth Gate','Sixth Gate','Seventh Gate'].forEach((n,i)=>{const[d,q,s]=gates[i],o=q+ln[1];d==='v'?S.place(f(X+o+36),Y+s*(H+50)+3,n):S.place(X+s*(H+52),f(Y+o-14),n)});
+  const goods=['Bergamot','Sturgeon Roe','Astrolabe','Amethyst','Market','Saffron','Mirror','Indigo','Cork'];Q.forEach((qy,i)=>Q.forEach((qx,j)=>(i!==1||j!==1)&&S.add('names',`<text class="sub" x="${X+qx}" y="${Y+qy-(i===1&&j===1?48:18)}" font-size="${goods[i*3+j].length>9?25:29}">${goods[i*3+j].toUpperCase()}</text>`)));
+  S.add('symbols',`<path d="M${X-36} ${Y-29}h72v58h-72z" fill="#fff" stroke="#111" stroke-width="1.5"/>${[...Array(9)].map((_,i)=>`<path d="M${X-32+i*8} ${Y-29}v-12l7 3.4l-7 3.4" stroke="#111" stroke-width="1" fill="${[RED,BLUE,YEL][i%3]}"/>`).join('')}<g fill="#111"><circle cx="${X-10}" cy="${Y+15}" r="3"/><circle cx="${X}" cy="${Y+15}" r="3"/><circle cx="${X+10}" cy="${Y+15}" r="3"/></g><path d="M${X-8} ${Y+13}l7 -5M${X+2} ${Y+13}l7 -5M${X+12} ${Y+13}l7 -5" stroke="#b8860b" stroke-width="2"/>`);S.place(X,Y-9,'Market|Square');
+  const car=curve([[-40,468],[60,482],[105,512],[X-H-34,Y+ln[1]]],8),east=curve([[X+H+34,Y+ln[1]],[880,530],[950,548],[1040,556]],8);
+  for(const[p,n]of[[car,'Caravan Rd'],[curve([[-20,1010],[90,960],[190,985],[X-219+ln[1],Y+H+36]],7),'Salt Caravan Rd'],[curve([[X-219+ln[1],Y-H-36],[230,80],[120,60],[-20,110]],7),'Before Then Rd'],[curve([[X+219+ln[1],Y-H-36],[720,60],[740,-20]],7),'Expanse Rd'],[curve([[X+ln[1],Y+H+36],[470,1000],[520,1100],[490,1220]],7),'First Youth Rd']]){S.line('under',p,'#7a4a1c',3,'stroke-dasharray="9 5"');S.label(p,n,{size:11,cls:'maj',gap:6})}
+  S.road('major',east,'Western Gate Rd',{tries:[.6,.7,.5]});S.road('minor',curve([[X+H+34,Y+219+ln[1]],[880,790],[925,900],[960,1010]],6),'Sturgeon Rd');
+  S.suburb(90,840,'The Desert',30,-90);S.suburb(300,1110,'Dorothea',56);north(S,60,1165);
+  /* the two descriptions */
+  let ex='';const qs=Q.flatMap(y=>Q.map(x=>[X+x,Y+y]));for(let i=0;i<9;i++)for(let j=i+1;j<9;j++){const[a,b]=[qs[i],qs[j]],k=(i+j)%2?.16:-.16,m=[(a[0]+b[0])/2-(b[1]-a[1])*k,(a[1]+b[1])/2+(b[0]-a[0])*k];ex+=`M${f(a[0])} ${f(a[1])}Q${f(m[0])} ${f(m[1])} ${f(b[0])} ${f(b[1])}`}
+  const ways=[];for(let i=0;i<44;i++){const a=i/44*PI*2+.07,w=(r()-.5)*150,x=cos(a),y=sin(a),e=Math.min((x>0?1020-X:X+20)/Math.abs(x||1e-6),(y>0?1220-Y:Y+20)/Math.abs(y||1e-6));ways.push(curve([[X,Y],[X+x*150-y*w*.3,Y+y*150+x*w*.3],[X+x*mix(150,e,.5)-y*w,Y+y*mix(150,e,.5)+x*w],[X+x*e,Y+y*e]],7))}
+  S.add('route',`<g class="exch"><path class="ln" d="${ex}" stroke="#fff" stroke-width="3.6" opacity=".8"/><path class="ln" d="${ex}" stroke="#b3178a" stroke-width="1.7"/>${qs.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="#b3178a" stroke="#fff" stroke-width="1.6"/>`).join('')}</g><g class="driver"><path d="M0 0H1000V1200H0z" fill="${SAND}" opacity=".55"/><path class="ln" d="${ways.map(P).join('')}" stroke="${RED}" stroke-width="2.4" stroke-dasharray=".1 7"/><path class="ln" d="${P(car)}L${X} ${Y+ln[1]}" stroke="#111" stroke-width="6"/><path class="ln taken" d="${P(ways[24])}" stroke="${RED}" stroke-width="7"/><circle cx="${X}" cy="${Y}" r="12" fill="${RED}" stroke="#fff" stroke-width="3"/></g>`);
+  let wi=24;S.panel=()=>`<h3>Two ways to describe it</h3>${opts([['survey','By survey',`Four towers, seven gates, four canals, nine quarters. ${nh.toLocaleString('en')} houses and ${nc.toLocaleString('en')} chimneys, every one of them drawn. Zoom in and count.`],['driver','By camel driver','Before that morning he had known only the desert and the caravan routes.']])}<p class="out" id="aout"></p><button class="btn hot" id="path" hidden>Open another path</button>`;
+  S.mode=k=>{const s=$('#svg3');s.classList.toggle('driving',k==='driver');s.classList.toggle('counting',k==='survey');$('#path').hidden=k!=='driver';$('#aout').textContent=k==='driver'?'He went back to the desert. He knows now that it was only one of the many paths that opened before him that morning.':'Purple lines show marriages. The girls of each quarter marry youths of the others, and the families trade what each alone can sell.'};
+  S.wire=()=>{onOpt(S.mode);$('#panel [data-o=survey]').click();$('#path').onclick=()=>{wi=(wi+7)%44;$('#svg3 .taken').setAttribute('d',P(ways[wi]));$('#aout').textContent='A path he did not take. It was open too.'}};
+  S.shut=()=>$('#svg3').classList.remove('driving','counting');
+  return S}
+
+/* ───────── 5 Anastasia: concentric canals, kites, and every desire at once ───────── */
+function anastasia(){
+  const S=new Sheet({no:5,id:'anastasia',name:'Anastasia',kind:'Cities and desire 2',
+    ad:['AGATE, ONYX & CHRYSOPRASE','Cutters wanted. Eight hours a day, with everything you could desire'],legend:[['Canals',`stroke="${WEDGE}" stroke-width="8"/><path d="M814 -115h42" stroke="${WATER}" stroke-width="5"`],roads[0],roads[2]],
+    note:'Concentric canals water it and kites fly over it. Describe its stones, its roast pheasant and its bathers and you wake one desire at a time. Stand in the middle and they all wake together, and you spend your days cutting agate, believing you enjoy the city when you are its slave.'});
+  const r=rng(505),X=560,Y=545,pt=(a,R)=>[X+cos(a)*R*(1+.022*sin(a*3)+.014*sin(a*5+1)),Y+sin(a)*R*(1+.022*sin(a*3)+.014*sin(a*5+1))],arc=(R,a,z)=>{const p=[];for(let t=a;t<z;t+=.05)p.push(pt(t,R));p.push(pt(z,R));return p};
+  const co=curve([[-60,935],[60,903],[150,935],[215,1010],[240,1110],[225,1260]],8);coastline(S,co,'L-60 1260');
+  fill(S,'area',curve([[-20,-20],[80,-20],[60,110],[95,240],[45,335],[-20,360]],6),GREEN);S.place(38,130,'Lookout|Hill');
+  const C=[82,162,242,322,402],feed=curve([pt(2.35,402),[250,860],[215,905],[195,985]],7),up=curve([pt(-1.0,402),[800,130],[850,40],[880,-40]],7);
+  const sector=(a,z,A,B,c)=>fill(S,'area',[...arc(A,a,z),...arc(B,a,z).reverse()],c),names2={};
+  const special=[[.25,.95,122,154,YEL,'Agate|Cutters'],[1.05,1.5,202,234,YEL,'Onyx|Cutters'],[-.85,-.35,282,314,YEL,'Chrysoprase|Works'],[3.45,3.8,282,314,YEL,'Cherrywood|Yard'],[2.0,2.6,170,196,GREEN,'Bathing|Garden'],[-2.3,-1.85,250,278,GREEN,'Marjoram|Garden'],[4.0,4.28,362,394,YEL,'Pheasantry'],[.1,.42,362,394,GREEN,'Kite|Field'],[2.7,3.0,362,394,YEL,'Kite|Works'],[5.2,5.5,362,394,GREEN,'Second|Bathing Pool']];
+  for(let i=0;i<5;i++)for(const[A,B]of i?[[C[i-1]+8,(C[i-1]+C[i])/2-2],[(C[i-1]+C[i])/2+2,C[i]-8]]:[[40,74]]){let a=r()*.3;const end=a+PI*2;while(a<end-.05){const z=Math.min(end,a+(55+r()*70)/B);if(!special.some(q=>Math.abs((q[2]+q[3])/2-(A+B)/2)<14&&[a,z,(a+z)/2].some(t=>{const u=(t+PI*4)%(PI*2),v=(q[0]+PI*4)%(PI*2),w=v+q[1]-q[0];return u>v-.06&&u<w+.06||u+PI*2<w+.06})))r()<.5&&sector(a+.015,z-.015,A,B,GREEN);a=z}}
+  for(const[a,z,A,B,c,n]of special){sector(a,z,A,B,c);const q=pt((a+z)/2,(A+B)/2);S.place(f(q[0]),f(q[1]),n)}
+  const rings=C.map(R=>arc(R,0,PI*2));waters(S,[...rings.map((p,i)=>[p,11+i*1.4]),[feed,17],[up,17]]);
+  ['Inmost Canal','Second Canal','Third Canal','Fourth Canal','Outer Canal'].forEach((n,i)=>S.label(arc(C[i],-2.4+i*.35,-.6+i*.35),n,{size:10+i*.6,cls:'wat',gap:-3.6,sp:1}));S.label(feed,'Sea Cut',{size:10,cls:'wat',gap:-3.6});S.label(up,'Watering Cut',{size:10,cls:'wat',gap:-3.6});
+  const spoke=(a,k,A,B,n,tail=[])=>{const p=[];for(let R=A;R<B;R+=20)p.push(pt(a,R));p.push(pt(a,B));S.road(k,[...p,...tail],n);for(let i=0;i<5;i++)if(C[i]>A&&C[i]<B){const q=pt(a,C[i]);bridge(S,q[0],q[1],a,11+i*1.4,k==='tram'?8:5.5)}return p};
+  spoke(PI*1.02,'major',34,440,'',curve([pt(PI*1.02,440),[70,522],[-40,511]],5).slice(1));S.label([pt(PI*1.02,440),pt(PI*1.02,250)],'Eastern Gate Rd',{size:13,cls:'maj',gap:4});
+  spoke(-.06,'major',34,440,'',[[1040,500]]);S.label([pt(-.06,170),pt(-.06,320)],'Whole Heart Rd',{size:13,cls:'maj',gap:4});
+  spoke(1.6,'tram',34,440,'Three Days South Rd',curve([pt(1.6,440),[570,1090],[545,1240]],5).slice(1));spoke(-1.5,'tram',34,440,'Kite String Rd',curve([pt(-1.5,440),[610,40],[620,-40]],5).slice(1));
+  const names=['Agate St','Onyx St','Banded St','Chalcedony St','Lapidary La','Facet St','Polish St','Grindstone La','Pheasant St','Cherry Ember St','Marjoram La','Spit Turn La','Plume St','Disrobe La','Bathers St','Chase St','Splash La','Towel La','Stranger St','Bridle St','Tail La','Reel St','Updraft St','Lull La','Stifled St','One At A Time St','All At Once St','Content St','Part Of It St','Inhabit St','Eight Hours Rd','Form St','Slave To It St','Whetstone La','Cameo La','Intaglio La','Sardonyx St','Jasper La','Craving La','Appetite St','Second Helping St','Thirst La','Want St','Yearning St','Itch La','Ache La'];
+  [122,202,282,362].forEach((R,i)=>{S.road(i===2?'alt':'minor',arc(R,0,PI*2));S.label(arc(R,[.9,3.4,1.85,-.95][i],[2.5,4.5,2.9,-.2][i]),['Cutters Cr','Bathing Cr','Seasoned Wood Circuit','Pleasure Cr'][i],{size:i===2?12:10,cls:i===2?'maj':''})});S.road('minor',arc(440,-.9,2.15),null);S.label(arc(440,.2,1),'Outside Desire Rd',{size:10});S.road('minor',arc(440,2.55,5.1),null);S.label(arc(440,3.3,4),'Flying Weather Rd',{size:10});
+  const sp=[];[[90,154,9],[170,234,15],[250,314,21],[330,394,28]].forEach(([A,B,n],b)=>{for(let k=0;k<n;k++){const a=(k+.3+r()*.3)/n*PI*2;if([PI*1.02,PI*2-.06,1.6,PI*2-1.5].some(g=>Math.abs(((a-g+PI*3)%(PI*2))-PI)<26/A))continue;if(special.some(q=>q[2]>A-9&&q[3]<B+9&&[0,PI*2].some(o=>a-o>q[0]-.02&&a-o<q[1]+.02)))continue;const through=b<3&&r()<.35;sp.push(spoke(a,'minor',A,through?B+62:B))}});sp.sort((a,b)=>len(b)-len(a)).forEach(p=>fit(S,p,names,9));
+  for(const[p,n]of[[[[-20,357],[70,370],[140,330],[190,240]],'Range Rd'],[[[-20,411],[60,408],[80,522]],''],[[[-20,712],[80,700],[150,735]],'Fuse St'],[[[80,522],[90,620],[80,700],[95,800],[170,860]],'Loose String Rd'],[[[-20,800],[40,850],[95,800]],''],[[[190,240],[160,110],[210,-20]],'Tether Rd'],[[[880,870],[960,950],[1040,960]],'Pheasant Farm Rd'],[[[880,870],[850,1010],[900,1220]],'Seasoning Rd'],[[[570,1090],[720,1070],[850,1010]],'Orchard Rd'],[[[320,1090],[430,1060],[570,1090]],'Net Loft Rd'],[[[320,1090],[300,990],[330,920]],'']])S.road('minor',curve(p,6),n);
+  for(const[p,c,n,x,y]of[[blob(700,1145,62,.1,1),GREEN,'Cherry|Orchard',700,1145],[blob(965,1080,55,.1,2),YEL,'Marjoram|Fields',955,1080],[blob(960,170,68,.12,3),GREEN,'Windy|Common',950,168],[blob(400,1160,45,.1),YEL,'Tail|Makers',400,1158]]){fill(S,'area',curve(p.filter((_,i)=>i%4===0).concat([p[0]]),4),c);S.place(x,y,n)}
+  fill(S,'area',blob(X,Y,34,.02),YEL);S.add('symbols',`<circle cx="${X}" cy="${Y}" r="34" fill="none" stroke="#111" stroke-width="1.6"/>`);S.place(X,Y-1,'The Heart|of Anastasia');
+  /* the desires */
+  const W={stones:[],pheasant:[],pool:[]};let g1='',g2='',g3='';
+  const onBand=(n,R,off,o)=>[...Array(n)].forEach((_,k)=>{const a=off+(k+r()*.4)/n*PI*2,q=pt(a,R);if(S.busy.some(b=>hyp(b[0]-q[0],b[1]-q[1])<b[2]+9))return;S.busy.push([...q,9]);o(q)});
+  const gem=['#c8692b','#161616','#5fbf6a'];let gi=0;for(const[n,R,o]of[[9,138,.2],[14,218,.5],[14,298,.1],[16,378,.35]])onBand(n,R,o,q=>{W.stones.push(q);g1+=`<path transform="translate(${q.map(f)})" d="M-8 -3L-4 -8H4L8 -3L0 8z" fill="${gem[gi++%3]}" stroke="#111" stroke-width="1.2"/><path transform="translate(${q.map(f)})" d="M-8 -3H8M-3 -3L0 8L3 -3" stroke="#fff" stroke-width=".9" fill="none"/>`});
+  for(const[n,R,o]of[[7,262,.9],[9,342,.6]])onBand(n,R,o,q=>{W.pheasant.push(q);g2+=`<g transform="translate(${q.map(f)})" stroke="#111" stroke-width="1"><path d="M-8 9L8 5M-8 5L8 9" stroke="#6b3a12" stroke-width="2.6"/><path d="M0 -9Q8 -1 5 4Q2 8 0 6Q-3 8 -5 4Q-7 -1 -2 -3Q0 -5 0 -9z" fill="#f08a1d"/></g>`});
+  for(const[a,R]of[[2.3,212],[5.35,345],[.9,262],[3.9,180],[1.2,342]]){const q=pt(a,R);W.pool.push(q);g3+=`<path d="${P(blob(q[0],q[1],12,.14,a,18))}z" fill="#58c1ea" stroke="${WEDGE}" stroke-width="1.6"/><path d="M${f(q[0]-6)} ${f(q[1])}q3 -3 6 0t6 0" stroke="#fff" stroke-width="1.6" fill="none"/>`}
+  let kt='';const kc=[[RED,YEL],[YEL,'#ee7f22'],['#b3178a','#ffd0ea'],[BLUE,'#fff'],[RED,'#fff'],['#ee7f22',RED]],K=[];[[230,330],[330,230],[455,160],[650,250],[830,330],[700,430],[905,560],[420,420],[300,560],[250,700],[480,680],[760,690],[640,860],[830,860],[390,860],[90,640]].forEach(([x,y],i)=>{const h=78+r()*46,u=x+44+r()*26,v=y-h,[a,b]=kc[i%6];K.push([u,v]);
+    kt+=`<g class="kite" style="animation-duration:${f(4+r()*3)}s"><path d="M${x} ${y}Q${f(x+8)} ${f(mix(y,v,.6))} ${f(u)} ${f(v)}" fill="none" stroke="#111" stroke-width="1"/><g transform="translate(${f(u)} ${f(v)}) rotate(24)" stroke="#111" stroke-width="1.2" stroke-linejoin="round"><path d="M0 -21L14 -4L0 21L-14 -4z" fill="${a}"/><path d="M0 -21L14 -4H0zM0 21L-14 -4H0z" fill="${b}"/></g><path d="M${f(u-9)} ${f(v+19)}q-9 5 -5 13t-6 13" fill="none" stroke="${a}" stroke-width="2.4"/><circle cx="${x}" cy="${y}" r="2.6" fill="#111"/></g>`});
+  W.kites=K;S.add('strings',`<g data-w="stones">${g1}</g><g data-w="pheasant">${g2}</g><g data-w="pool">${g3}</g>`);S.add('names',`<g data-w="kites">${kt}</g>`);
+  S.suburb(560,340,'Anastasia',56);S.suburb(330,690,'Kites',30);S.suburb(800,470,'Cherry Smoke',26);S.suburb(110,1120,'The Harbour',28);north(S,960,1165);
+  S.add('route',Object.entries(W).map(([k,q])=>`<g class="halo" data-r="${k}">${q.map(p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${k==='kites'?27:16}"/>`).join('')}</g>`).join('')+`<g class="you"><circle r="13" fill="${RED}" stroke="#fff" stroke-width="3"/></g>`);
+  const say={stones:'Agate, onyx, chrysoprase and other chalcedonies. The desire wakes, and you must put it down again.',pheasant:'Golden pheasant, cooked over seasoned cherry wood with plenty of sweet marjoram. The last desire is stifled to make room.',pool:'Women bathing in a garden pool, who are said to invite a stranger in to chase them. It is only said.',kites:'Kites, over everything. You look up, and forget the others.',heart:'Here they all wake at once and surround you. Nothing you want is missing, and the city enjoys everything you do not.',work:'Eight hours a day you cut agate, onyx and chrysoprase. Your work gives desire its form and takes its own form from desire. You believe you are enjoying all of Anastasia.'};
+  const show=k=>{const s=$('#svg5'),all=!k||k==='heart',job=k==='work';s.querySelectorAll('[data-w]').forEach(g=>g.style.opacity=all||g.dataset.w===(job?'stones':k)?1:.12);s.querySelectorAll('[data-r]').forEach(g=>g.style.display=k&&(k==='heart'||g.dataset.r===(job?'stones':k))?'inline':'none');const y=$('.you',s),q=job?pt(.6,138):[X,Y+22];y.style.display=k==='heart'||job?'inline':'none';y.setAttribute('transform',`translate(${q.map(f)})`)};
+  S.panel=()=>`<h3>Wake a desire</h3>${opts([['stones','Agate, onyx and chrysoprase'],['pheasant','Golden pheasant'],['pool','The bathers’ pool'],['kites','The kites'],['heart','Go to the heart of the city'],['work','Go to work']])}<p class="out" id="sout">One at a time, please.</p>`;
+  S.wire=()=>onOpt(k=>{show(k);$('#sout').textContent=say[k];if(k==='heart')view.fly(X,Y,620);else if(k==='work')view.fly(...pt(.6,138),300);else view.fit()});
+  S.shut=()=>show();
+  return S}
+
+let cur;
+/* ───────── page: sheets are drawn when first needed ───────── */
+const layerBoxes=S=>S.layers.map(([k,t,s])=>`<label class="lay"><input type="checkbox" id="lay-${S.id}-${k}" data-k="${k}" ${S.off?.has(k)?'':'checked'}>${t}${s}</label>`).join('');
+const KINDS=['Cities and memory','Cities and desire','Cities and signs','Thin cities','Trading cities','Cities and eyes','Cities and names','Cities and the dead','Cities and the sky','Continuous cities','Hidden cities'];
+const NAMES='Diomira 1,Isidora 2,Zaira 4,Zora 7,Maurilia 11,Dorothea 3,Anastasia 5,Despina 8,Fedora 12,Zobeide 16,Tamara 6,Zirma 9,Zoe 13,Hypatia 17,Olivia 21,Isaura 10,Zenobia 14,Armilla 18,Sophronia 22,Octavia 26,Euphemia 15,Chloe 19,Eutropia 23,Ersilia 27,Esmeralda 31,Valdrada 20,Zemrude 24,Baucis 28,Phyllis 32,Moriana 36,Aglaura 25,Leandra 29,Pyrrha 33,Clarice 37,Irene 41,Melania 30,Adelma 34,Eusapia 38,Argia 42,Laudomia 46,Eudoxia 35,Beersheba 39,Thekla 43,Perinthia 47,Andria 50,Leonia 40,Trude 44,Procopia 48,Cecilia 51,Penthesilea 53,Olinda 45,Raissa 49,Marozia 52,Theodora 54,Berenice 55'.split(',').map(s=>s.split(' '));
+const cityAt=n=>NAMES.find(c=>+c[1]===n)?.[0],kindAt=n=>{const i=NAMES.findIndex(c=>+c[1]===n);return KINDS[i/5|0]+' '+(i%5+1)};
+/* to add a city: write its function above, then list it here by map number */
+const SURVEYED={
+  1:[diomira,'You have seen everything here before, except this evening.'],
+  2:[isidora,'The city he dreamed of when he was young, reached when he is old.'],
+  3:[dorothea,'Nine quarters you can count, or one morning you can’t get back.'],
+  4:[zaira,'The city is the distances between its corners and what happened there.'],
+  5:[anastasia,'Kites, canals, and every desire waking at the same time.'],
+  26:[octavia,'A net strung between two mountains, with the whole city hung beneath it.'],
+  27:[ersilia,'Strings mark every relationship until nobody can pass, and the houses move on.'],
+  31:[esmeralda,'Canals and streets cross everywhere, so there is never only one way.']};
+const nos=Object.keys(SURVEYED).map(Number),idOf=n=>cityAt(n).toLowerCase(),byId=Object.fromEntries(nos.map(n=>[idOf(n),n]));
+const made={},get=n=>{if(made[n])return made[n];const m=made[n]=SURVEYED[n][0]();m.caption=SURVEYED[n][1];m.index=m.index.filter((e,i,a)=>e.name&&a.findIndex(o=>o.name===e.name)===i);const t=document.createElement('template');t.innerHTML=m.svg().trim();m.el=t.content.firstChild;return m};
+const mount=n=>{const m=get(n);$('#slot'+n).append(m.el);if(!m.up){m.up=1;m.ready?.()}return m};
+$('#count').textContent=nos.length;
+$('#sheets').innerHTML=nos.map(n=>`<article class="card"><div class="slot" id="slot${n}" data-n="${n}"></div><div class="cap"><h2><a href="#${idOf(n)}">${cityAt(n)}</a></h2><span>${kindAt(n)}</span><p>${SURVEYED[n][1]}</p></div></article>`).join('');
+const seen=new IntersectionObserver(l=>l.forEach(e=>{const n=+e.target.dataset.n;if(cur?.no===n)return;e.isIntersecting?mount(n):made[n]?.el.remove()}),{rootMargin:'700px'});
+$('#key').innerHTML=KINDS.map(k=>`<div class="hd">${k}</div>`).join('')+[0,1,2,3,4].map(r=>KINDS.map((_,c)=>{const[n,i]=NAMES[c*5+r];return SURVEYED[i]?`<a href="#${n.toLowerCase()}"><b>${i}</b>${n}</a>`:`<div class="no"><b>${i}</b>${n}</div>`}).join('')).join('');
+
+/* index: one letter at a time, or a search across every sheet */
+let entries=[],letter='A';
+const ent=(e,own)=>`<button class="ent" data-e="${e.map.no}.${e.map.index.indexOf(e)}"><span>${e.name}</span><b>${own?'':e.map.no+' '}${e.ref}</b></button>`;
+const first=e=>e.name[0].normalize('NFD')[0].toUpperCase();
+const drawIdx=()=>{const q=$('#find').value.trim().toLowerCase(),l=entries.filter(e=>q?(e.name+' '+e.map.name).toLowerCase().includes(q):first(e)===letter),has=new Set(entries.map(first));
+  $('#abc').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>`<button data-c="${c}" aria-pressed="${!q&&c===letter}" ${has.has(c)?'':'disabled'}>${c}</button>`).join('');
+  $('#idx').innerHTML=l.map(e=>ent(e)).join('')||'<p>No street by that name on the sheets surveyed so far.</p>'};
+$('#find').oninput=drawIdx;$('#abc').onclick=e=>{const c=e.target.dataset.c;if(c){letter=c;$('#find').value='';drawIdx()}};
+const survey=[...nos],idle=window.requestIdleCallback||(f=>setTimeout(f,30));
+const next=()=>{const n=survey.shift();if(n==null){entries=nos.flatMap(k=>get(k).index).sort((a,b)=>a.name.localeCompare(b.name));drawIdx();return}get(n);idle(next)};
 
 /* reader: pan and zoom by viewBox */
-const dlg=$('#reader'),stage=$('#stage');let cur;
+const dlg=$('#reader'),stage=$('#stage');
 const view={x:0,y:0,w:1,
   get r(){return stage.clientHeight/stage.clientWidth},
   put(){this.w=cl(this.w,140,this.max());const h=this.w*this.r;this.x=cl(this.x,-44-this.w*.45,1044-this.w*.55);this.y=cl(this.y,-132-h*.45,1244-h*.55);cur&&$('svg',stage).setAttribute('viewBox',`${f(this.x)} ${f(this.y)} ${f(this.w)} ${f(h)}`)},
@@ -523,17 +740,18 @@ const ro=new ResizeObserver(()=>cur&&view.put());ro.observe(stage);
 const spot=e=>{const g=$('svg [data-l=route]',stage);g.querySelector('.spot')?.remove();const x=Math.floor(e.x/100)*100,y=Math.floor(e.y/100)*100;g.insertAdjacentHTML('beforeend',`<path class="spot" d="M${x+3} ${y+3}h94v94h-94z"/>`);view.fly(x+50,y+50,360)};
 
 const put=()=>{if(!cur)return;const s=$('svg',stage);cur.shut?.();s.setAttribute('viewBox','-44 -132 1088 1376');s.classList.remove('reading');$('.spot',s)?.remove();$('#slot'+cur.no).append(s);cur=null};
-const open=m=>{if(cur===m)return;put();cur=m;const s=$('#svg'+m.no);if(!dlg.open)dlg.showModal();stage.prepend(s);s.classList.add('reading');
-  $('#rtab').textContent='Map '+m.no;const j=n=>byNo[n]?`<a href="#${byNo[n].id}">Joins ${n}<b>${byNo[n].name}</b></a>`:`<span>Joins ${n}<b>${cityAt(n)}</b>Not yet surveyed</span>`;
-  $('#panel').innerHTML=`<h2 id="rname">${m.name}</h2><p class="cat">${m.kind}</p><p>${m.note}</p>${m.panel()}<h3>On this sheet</h3>${entries.filter(e=>e.map===m).map(e=>ent(e,1)).join('')}<div class="joins">${j(m.no-1)}${j(m.no+1)}</div>`;
+const open=m=>{if(cur===m)return;put();if(!m.up)mount(m.no);cur=m;const s=m.el;if(!dlg.open)dlg.showModal();stage.prepend(s);s.classList.add('reading');
+  $('#rtab').textContent='Map '+m.no;const j=n=>!cityAt(n)?'':SURVEYED[n]?`<a href="#${idOf(n)}">Joins ${n}<b>${cityAt(n)}</b></a>`:`<span>Joins ${n}<b>${cityAt(n)}</b>Not yet surveyed</span>`;
+  $('#panel').innerHTML=`<h2 id="rname">${m.name}</h2><p class="cat">${m.kind}</p><p>${m.note}</p>${m.panel()}<h3>On this sheet</h3>${m.index.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(e=>ent(e,1)).join('')}<div class="joins">${j(m.no-1)}${j(m.no+1)}</div>`;
   $('aside').scrollTop=0;m.wire?.();
   $('#panel').querySelectorAll('.lay input').forEach(b=>b.onchange=()=>{(m.off??=new Set)[b.checked?'delete':'add'](b.dataset.k);const k=b.dataset.k;s.querySelectorAll(`[data-k="${k}"],[data-l="${k}"]`).forEach(g=>g.style.display=b.checked?'':'none')});
   view.fit();m.open?.()};
-const route=()=>{const m=byId[location.hash.slice(1)];if(m)open(m);else if(dlg.open)dlg.close()};
-document.addEventListener('click',e=>{const b=e.target.closest('.ent');if(!b)return;const n=entries[b.dataset.e];if(cur!==n.map){history.pushState(null,'','#'+n.map.id);open(n.map)}else if(innerWidth<=820)$('aside').scrollTop=0;spot(n)});
+const route=()=>{const n=byId[location.hash.slice(1)];if(n)open(get(n));else if(dlg.open)dlg.close()};
+document.addEventListener('click',e=>{const b=e.target.closest('.ent');if(!b)return;const[k,i]=b.dataset.e.split('.'),n=get(+k).index[i];if(cur!==n.map){history.pushState(null,'','#'+n.map.id);open(n.map)}else if(innerWidth<=820)$('aside').scrollTop=0;spot(n)});
 $('#shut').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{const c=cur;put();if(location.hash)history.replaceState(null,'',location.pathname+location.search);c&&$('#slot'+c.no).closest('.card').scrollIntoView({block:'nearest'})});
 addEventListener('hashchange',route);addEventListener('popstate',route);route();
+document.querySelectorAll('.slot').forEach(e=>seen.observe(e));idle(next);
 }
 </script>
 </body>
